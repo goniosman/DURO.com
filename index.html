@@ -1,0 +1,1505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DURO® Footwear | Premium Sneakers, Chelsea Boots & Loafers</title>
+  <meta name="description" content="DURO Footwear Bangladesh - Engineered for supreme comfort and architectural style. Performance sneakers, Italian handcrafted chelsea boots, old-money loafers, and sandals with nationwide home delivery." />
+  <link rel="icon" type="image/jpeg" href="assets/images/logo/duro_logo_blue.jpg" />
+
+  <!-- Font Awesome 6 Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ==========================================================================
+       SITE HEADER & NAVIGATION (CLEAN LUXURY E-COMMERCE NAVBAR)
+       ========================================================================== -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-main">
+        <!-- Mobile Menu Toggle Button -->
+        <button class="action-btn mobile-menu-toggle" id="mobile-menu-btn" aria-label="Open Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- Brand Logo -->
+        <a href="#home" class="brand-wrapper">
+          <img id="brand-logo-img" class="brand-logo-img" src="assets/images/logo/duro_logo_blue.jpg" alt="DURO Footwear Official Logo" />
+          <span class="brand-tagline" style="font-size: 0.68rem; font-weight: 800; letter-spacing: 0.15em; color: var(--primary); border-left: 2px solid var(--border-color); padding-left: 0.6rem; text-transform: uppercase;">FOOTWEAR</span>
+        </a>
+
+        <!-- Main Desktop Navigation -->
+        <nav class="main-nav" aria-label="Main Store Navigation">
+          <a href="#shop-section" class="nav-link active" onclick="window.DURO_DATA && window.setActiveFilter && window.setActiveFilter('all')">All Shoes</a>
+
+          <!-- Categories Mega Dropdown Menu -->
+          <div class="nav-item-dropdown" id="nav-cat-dropdown">
+            <span class="nav-link nav-dropdown-trigger">
+              Categories <i class="fas fa-chevron-down" style="font-size: 0.72rem; margin-left: 3px;"></i>
+            </span>
+            <div class="nav-dropdown-menu">
+              <!-- Col 1: Footwear Categories -->
+              <div>
+                <h5 class="dropdown-col-title"><i class="fas fa-shoe-prints"></i> Footwear Lines</h5>
+                <ul class="dropdown-list">
+                  <li class="dropdown-link-item" onclick="window.filterNavCat('sneakers')">
+                    <span>Athletic & Sneakers</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
+                  </li>
+                  <li class="dropdown-link-item" onclick="window.filterNavCat('boots')">
+                    <span>Chelsea Boots</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
+                  </li>
+                  <li class="dropdown-link-item" onclick="window.filterNavCat('loafers')">
+                    <span>Old Money Loafers</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
+                  </li>
+                  <li class="dropdown-link-item" onclick="window.filterNavCat('sandals')">
+                    <span>Sliders & Comfort</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- Col 2: Accessories (Coming Soon) -->
+              <div>
+                <h5 class="dropdown-col-title"><i class="fas fa-gem"></i> Accessories</h5>
+                <ul class="dropdown-list">
+                  <li class="dropdown-link-item" onclick="showToast('Genuine Leather Belts collection coming soon!', 'fa-clock')">
+                    <span>Genuine Leather Belts</span>
+                    <span class="dropdown-badge-soon">Coming Soon</span>
+                  </li>
+                  <li class="dropdown-link-item" onclick="showToast('Bifold Leather Wallets dropping soon!', 'fa-clock')">
+                    <span>Bifold Leather Wallets</span>
+                    <span class="dropdown-badge-soon">Coming Soon</span>
+                  </li>
+                  <li class="dropdown-link-item" onclick="showToast('Casual Athleisure Shorts dropping soon!', 'fa-clock')">
+                    <span>Casual Athleisure Shorts</span>
+                    <span class="dropdown-badge-soon">Coming Soon</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <a href="#promo-section" class="nav-link">Flash Sale <span class="nav-badge-hot">HOT</span></a>
+        </nav>
+
+        <!-- Header Action Icons -->
+        <div class="header-actions">
+          <!-- Search -->
+          <button class="action-btn open-search-btn" aria-label="Search" title="Search footwear catalog">
+            <i class="fas fa-search"></i>
+          </button>
+
+          <!-- Wishlist -->
+          <button class="action-btn open-wishlist-btn" aria-label="Wishlist" title="View Wishlist">
+            <i class="far fa-heart"></i>
+            <span class="badge-count wishlist-badge-count" style="display: none;">0</span>
+          </button>
+
+          <!-- Cart -->
+          <button class="action-btn open-cart-btn" aria-label="Shopping Bag" title="Shopping Bag">
+            <i class="fas fa-shopping-bag"></i>
+            <span class="badge-count cart-badge-count" style="display: none;">0</span>
+          </button>
+
+          <!-- User Account / Sign In -->
+          <button class="action-btn" id="open-auth-btn" aria-label="User Account" title="Sign In / Account">
+            <i class="far fa-user" id="auth-btn-icon"></i>
+            <span id="auth-user-initial" style="display: none; font-size: 0.8rem; font-weight: 800;"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       MOBILE NAVIGATION DRAWER
+       ========================================================================== -->
+  <div class="drawer-backdrop" id="mobile-nav-backdrop"></div>
+  <aside class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation">
+    <div class="mobile-nav-header">
+      <img src="assets/images/logo/duro_logo_blue.jpg" alt="DURO Footwear Logo" style="height: 32px;" />
+      <button class="drawer-close" id="close-mobile-nav-btn"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="mobile-nav-links">
+      <a href="#shop-section" onclick="window.closeMobileNav(); window.filterNavCat('all')">
+        <span><i class="fas fa-th-large" style="margin-right: 8px;"></i> All Shoes</span>
+      </a>
+      <a href="#shop-section" onclick="window.closeMobileNav(); window.filterNavCat('sneakers')">
+        <span><i class="fas fa-shoe-prints" style="margin-right: 8px;"></i> Athletic & Sneakers</span>
+      </a>
+      <a href="#shop-section" onclick="window.closeMobileNav(); window.filterNavCat('boots')">
+        <span><i class="fas fa-socks" style="margin-right: 8px;"></i> Chelsea Boots</span>
+      </a>
+      <a href="#shop-section" onclick="window.closeMobileNav(); window.filterNavCat('loafers')">
+        <span><i class="fas fa-gem" style="margin-right: 8px;"></i> Old Money Loafers</span>
+      </a>
+      <a href="#shop-section" onclick="window.closeMobileNav(); window.filterNavCat('sandals')">
+        <span><i class="fas fa-sun" style="margin-right: 8px;"></i> Sliders & Comfort</span>
+      </a>
+      <a href="#promo-section" onclick="window.closeMobileNav()">
+        <span><i class="fas fa-fire" style="margin-right: 8px; color: var(--duro-red);"></i> Flash Sale Drops</span>
+      </a>
+      <hr style="border: none; border-top: 1px solid var(--border-color); margin: 0.5rem 0;" />
+      <button onclick="window.closeMobileNav(); document.getElementById('open-auth-btn').click();" style="color: var(--primary);">
+        <span><i class="fas fa-user" style="margin-right: 8px;"></i> My Account / Sign In</span>
+      </button>
+    </div>
+  </aside>
+
+  <main id="home">
+    <!-- ==========================================================================
+         HERO CAROUSEL SECTION (NATURAL BANNER & FROSTED GLASS CARD)
+         ========================================================================== -->
+    <section class="hero-section" aria-label="Featured Collections Carousel">
+      <div class="hero-slider-track" id="hero-slider-track">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+
+      <!-- Slider Controls -->
+      <div class="slider-dots" id="slider-dots"></div>
+      <div class="slider-nav">
+        <button class="slider-btn" id="prev-slide" aria-label="Previous Slide"><i class="fas fa-chevron-left"></i></button>
+        <button class="slider-btn" id="next-slide" aria-label="Next Slide"><i class="fas fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PERKS & VALUE PROPOSITIONS BAR (BANGLADESH E-COMMERCE RULES IN ENGLISH)
+         ========================================================================== -->
+    <section class="perks-bar" aria-label="Store Guarantees">
+      <div class="container">
+        <div class="perks-grid">
+          <!-- Perk 1 -->
+          <div class="perk-item">
+            <div class="perk-icon-wrap"><i class="fas fa-truck-fast"></i></div>
+            <div class="perk-info">
+              <h4>Nationwide Home Delivery</h4>
+              <p>24-48h in Dhaka, 48-72h outside Dhaka</p>
+            </div>
+          </div>
+          <!-- Perk 2 -->
+          <div class="perk-item">
+            <div class="perk-icon-wrap"><i class="fas fa-rotate-left"></i></div>
+            <div class="perk-info">
+              <h4>3-Day Easy Size Exchange</h4>
+              <p>Hassle-free doorstep exchange within 3 days</p>
+            </div>
+          </div>
+          <!-- Perk 3 -->
+          <div class="perk-item">
+            <div class="perk-icon-wrap"><i class="fas fa-hand-holding-dollar"></i></div>
+            <div class="perk-info">
+              <h4>Cash on Delivery & bKash</h4>
+              <p>Pay upon delivery or via bKash / Nagad</p>
+            </div>
+          </div>
+          <!-- Perk 4 -->
+          <div class="perk-item">
+            <div class="perk-icon-wrap"><i class="fas fa-award"></i></div>
+            <div class="perk-info">
+              <h4>100% Premium Craftsmanship</h4>
+              <p>Genuine leather, suede & durable crepe soles</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CATEGORY SHOWCASE SECTION
+         ========================================================================== -->
+    <section class="section-padding" id="categories-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">CURATED BY SILHOUETTE</span>
+          <h2 class="section-title">Engineered For Every Occasion</h2>
+          <p class="section-desc">From high-velocity athletic training to European bespoke suede tailoring, discover DURO's signature categories.</p>
+        </div>
+
+        <div class="category-grid" id="category-grid">
+          <!-- Rendered dynamically via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         PRODUCT CATALOG & FILTER SECTION
+         ========================================================================== -->
+    <section class="section-padding" id="shop-section" style="background: var(--bg-surface);">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">2026 SIGNATURE COLLECTION</span>
+          <h2 class="section-title">Trending Styles & New Releases</h2>
+          <p class="section-desc">Hover over any pair to view alternate perspective angles. Select your size to order with cash on delivery.</p>
+        </div>
+
+        <!-- Toolbar & Filter Tabs -->
+        <div class="catalog-toolbar">
+          <div class="filter-tabs" id="filter-tabs">
+            <!-- Tabs rendered dynamically -->
+          </div>
+
+          <div class="sort-and-count">
+            <span class="product-count-badge" id="product-count">Showing styles</span>
+            <select class="sort-select" id="sort-select" aria-label="Sort Footwear">
+              <option value="featured">Featured Picks</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="rating">Highest Rated</option>
+              <option value="newest">Newest Drops</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="products-grid">
+          <!-- 20 Product Cards dynamically rendered via app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOOTWEAR TECH & CRAFTSMANSHIP SPOTLIGHT
+         ========================================================================== -->
+    <section class="section-padding tech-spotlight" id="tech-section">
+      <div class="container">
+        <div class="tech-grid">
+          <div class="tech-visual-wrap">
+            <img class="tech-visual-img" src="assets/images/banners/banner_price_drop.jpg" alt="DURO Footwear Architecture & Technology" />
+            
+            <!-- Hotspot Pins -->
+            <div class="hotspot-pin" data-pos="1">
+              <span>1</span>
+              <div class="hotspot-tooltip">3D Flyknit Ultra-Breathable Mesh Upper</div>
+            </div>
+            <div class="hotspot-pin" data-pos="2">
+              <span>2</span>
+              <div class="hotspot-tooltip">Hyper-Bounce™ Air Cushion Shock Absorber</div>
+            </div>
+            <div class="hotspot-pin" data-pos="3">
+              <span>3</span>
+              <div class="hotspot-tooltip">High-Traction Carbon Rubber Base Outsole</div>
+            </div>
+          </div>
+
+          <div class="tech-details-content">
+            <span class="hero-pill" style="margin-bottom: 0.75rem;"><i class="fas fa-microchip"></i> PATENTED INNOVATION</span>
+            <h2 class="section-title" style="color: #fff; margin-bottom: 1.25rem;">The Anatomy of Maximum Comfort</h2>
+            <p style="color: #cbd5e1; margin-bottom: 2rem; font-size: 0.95rem; line-height: 1.6;">
+              Every DURO shoe undergoes over 120 rigorous endurance tests. Designed with biomechanical ergonomics to deliver cloud-like anatomical support throughout 18-hour continuous wear.
+            </p>
+
+            <div class="tech-cards-list">
+              <div class="tech-feature-card">
+                <div class="tech-card-icon"><i class="fas fa-wind"></i></div>
+                <div class="tech-card-info">
+                  <h4>Aerodynamic 3D Knit Weave</h4>
+                  <p>Micro-perforated channels regulate temperature and moisture, keeping feet fresh through demanding active days.</p>
+                </div>
+              </div>
+
+              <div class="tech-feature-card">
+                <div class="tech-card-icon"><i class="fas fa-feather"></i></div>
+                <div class="tech-card-info">
+                  <h4>Ultra-Lightweight 210g Chassis</h4>
+                  <p>Engineered with dual-density nitrogen-infused EVA foam to eliminate foot fatigue during strenuous movement.</p>
+                </div>
+              </div>
+
+              <div class="tech-feature-card">
+                <div class="tech-card-icon"><i class="fas fa-shoe-prints"></i></div>
+                <div class="tech-card-info">
+                  <h4>Orthopedic Ergonomic Arch Fit</h4>
+                  <p>Contours to natural foot geometry, distributing pressure evenly across the plantar fascia for joint relief.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CAMPAIGN PROMO BANNERS & COUNTDOWN
+         ========================================================================== -->
+    <section class="section-padding" id="promo-section">
+      <div class="container">
+        <div class="promo-split-grid">
+          <!-- Left Banner: Everest Series -->
+          <div class="promo-banner" style="background-image: url('assets/images/banners/banner_everest.jpg');">
+            <div class="promo-content">
+              <span class="promo-tag">ASIAN EVEREST PRO SERIES</span>
+              <h3 class="promo-title">Conquer Every Terrain</h3>
+              <p class="promo-desc">Multi-surface grip designed for hiking, high-intensity cross-training, and urban speed.</p>
+              <button class="btn-primary" onclick="window.filterNavCat('sneakers')">
+                Shop Collection <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Banner: Flash Sale with Live Timer -->
+          <div class="promo-banner" style="background-image: url('assets/images/banners/banner_clearance.jpg');">
+            <div class="promo-content">
+              <span class="promo-tag" style="color: var(--duro-red-light);"><i class="fas fa-fire"></i> LIMITED TIME FLASH SALE</span>
+              <h3 class="promo-title">Up to 35% Off Select Drops</h3>
+              <p class="promo-desc">Exclusive price reductions across our premium runners, chelsea boots, and slides.</p>
+              
+              <!-- Live Countdown -->
+              <div class="countdown-box">
+                <div class="countdown-unit">
+                  <div class="countdown-num" id="cd-hours">14</div>
+                  <div class="countdown-label">Hours</div>
+                </div>
+                <span style="font-weight: 800; color: #fff;">:</span>
+                <div class="countdown-unit">
+                  <div class="countdown-num" id="cd-mins">45</div>
+                  <div class="countdown-label">Mins</div>
+                </div>
+                <span style="font-weight: 800; color: #fff;">:</span>
+                <div class="countdown-unit">
+                  <div class="countdown-num" id="cd-secs">20</div>
+                  <div class="countdown-label">Secs</div>
+                </div>
+              </div>
+
+              <button class="btn-primary" style="background: var(--duro-red);" onclick="document.getElementById('shop-section')?.scrollIntoView({behavior: 'smooth'})">
+                Claim Deal Now <i class="fas fa-arrow-right"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         CUSTOMER REVIEWS & SOCIAL PROOF (AUTHENTIC USER SUBMITTED REVIEWS ONLY)
+         ========================================================================== -->
+    <section class="section-padding" style="background: var(--bg-surface);" id="reviews-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-subtitle">COMMUNITY FEEDBACK</span>
+          <h2 class="section-title">Verified Customer Reviews</h2>
+          <div id="community-reviews-summary" style="display: flex; align-items: center; justify-content: center; gap: 0.5rem; margin-top: 0.5rem;">
+            <!-- Dynamically populated from actual user submissions -->
+          </div>
+          <div style="margin-top: 1rem;">
+            <button type="button" class="btn-primary" id="btn-open-review-modal" style="padding: 0.55rem 1.35rem; font-size: 0.85rem; border-radius: 6px;">
+              <i class="fas fa-pen-to-square"></i> Write a Review
+            </button>
+          </div>
+        </div>
+
+        <div class="reviews-grid" id="community-reviews-grid">
+          <!-- Dynamically populated from duro_user_reviews in localStorage -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         INSTAGRAM / COMMUNITY ON-FOOT GALLERY
+         ========================================================================== -->
+    <section class="section-padding" style="padding-bottom: 2rem;">
+      <div class="container">
+        <div class="section-header" style="margin-bottom: 2rem;">
+          <span class="section-subtitle">#WEARDURO ON INSTAGRAM</span>
+          <h2 class="section-title">Seen On The Streets</h2>
+          <p class="section-desc">Tag @duro.footwear on social media to be featured on our editorial feed.</p>
+        </div>
+
+        <div class="community-grid">
+          <div class="community-thumb">
+            <img src="assets/images/products/duro_p01_img2.png" alt="DURO Streetwear" loading="lazy" />
+            <div class="community-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+          <div class="community-thumb">
+            <img src="assets/images/products/duro_p02_img2.png" alt="DURO Streetwear" loading="lazy" />
+            <div class="community-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+          <div class="community-thumb">
+            <img src="assets/images/products/duro_p05_img2.png" alt="DURO Streetwear" loading="lazy" />
+            <div class="community-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+          <div class="community-thumb">
+            <img src="assets/images/products/duro_p08_img2.png" alt="DURO Streetwear" loading="lazy" />
+            <div class="community-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+          <div class="community-thumb">
+            <img src="assets/images/products/duro_p13_img2.png" alt="DURO Streetwear" loading="lazy" />
+            <div class="community-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+          <div class="community-thumb">
+            <img src="assets/images/products/duro_p16_img2.png" alt="DURO Streetwear" loading="lazy" />
+            <div class="community-overlay"><i class="fab fa-instagram"></i></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================================================
+         VIP NEWSLETTER
+         ========================================================================== -->
+    <section class="newsletter-section">
+      <div class="container">
+        <div class="newsletter-box">
+          <span class="hero-pill" style="margin-bottom: 1rem;"><i class="fas fa-crown"></i> DURO PRIVÉ CLUB</span>
+          <h2 class="newsletter-title">Unlock 10% Off Your First Pair</h2>
+          <p class="newsletter-desc">Subscribe to receive early access to limited edition drops, exclusive member pricing, and private footwear lookbooks.</p>
+          <form class="newsletter-form" id="newsletter-form">
+            <input type="email" class="newsletter-input" id="newsletter-email" placeholder="Enter your email address..." required />
+            <button type="submit" class="newsletter-btn">Join Club</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==========================================================================
+       FOOTER
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Col 1: Brand Info -->
+        <div class="footer-brand">
+          <div class="brand-wrapper" style="margin-bottom: 1rem;">
+            <img class="brand-logo-img" src="assets/images/logo/duro_logo_blue.jpg" alt="DURO Footwear Logo" style="border-radius: var(--radius-sm); box-shadow: 0 4px 15px rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.15);" />
+            <div class="brand-text-fallback">
+              <span class="brand-name" style="color: #fff;">DURO</span>
+              <span class="brand-tagline" style="color: #94a3b8;">FOOTWEAR BANGLADESH</span>
+            </div>
+          </div>
+          <p class="footer-about">
+            DURO is a premier footwear label dedicated to architectural silhouettes, unmatched ergonomic cushioning, and uncompromising craftsmanship.
+          </p>
+          <div class="footer-socials">
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Col 2: Shop Links -->
+        <div class="footer-col">
+          <h4>Explore Shop</h4>
+          <ul class="footer-links">
+            <li><a href="#shop-section" onclick="window.filterNavCat('sneakers')">Athletic & Sneakers</a></li>
+            <li><a href="#shop-section" onclick="window.filterNavCat('boots')">Chelsea Boots</a></li>
+            <li><a href="#shop-section" onclick="window.filterNavCat('loafers')">Old Money Loafers</a></li>
+            <li><a href="#shop-section" onclick="window.filterNavCat('sandals')">Sliders & Comfort</a></li>
+            <li><a href="#promo-section">Flash Deals & Sale</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Customer Care -->
+        <div class="footer-col">
+          <h4>Customer Care</h4>
+          <ul class="footer-links">
+            <li><a href="javascript:void(0)" onclick="document.getElementById('size-guide-modal')?.classList.add('active')">Universal Size Guide</a></li>
+            <li><a href="javascript:void(0)" onclick="document.getElementById('open-auth-btn').click();">Track My Orders</a></li>
+            <li><a href="javascript:void(0)" onclick="window.openAdminDirect()">Admin Control Center</a></li>
+            <li><a href="#">3-Day Size Exchange Policy</a></li>
+            <li><a href="#">Delivery Rates & Zones</a></li>
+            <li><a href="#">Authenticity Guarantee</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Contact & Flagship Office -->
+        <div class="footer-col">
+          <h4>Headquarters & Flagship</h4>
+          <div class="contact-info">
+            <div class="contact-row">
+              <i class="fas fa-location-dot"></i>
+              <span>DURO Flagship: Road 11, Block B, Banani, Dhaka 1213</span>
+            </div>
+            <div class="contact-row">
+              <i class="fas fa-phone"></i>
+              <span>+880 1700-123456 (9 AM - 10 PM)</span>
+            </div>
+            <div class="contact-row">
+              <i class="fas fa-envelope"></i>
+              <span>support@duro.com.bd</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Bar -->
+      <div class="footer-bottom">
+        <div>
+          © 2026 <strong>DURO Footwear Bangladesh.</strong> All Rights Reserved.
+        </div>
+        <div class="payment-methods">
+          <span style="font-size: 0.85rem; font-weight: 700; color: #94a3b8; margin-right: 0.5rem;">Payment Partners:</span>
+          <span style="background: #e2136e; color: #fff; font-weight: 800; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px;">bKash</span>
+          <span style="background: #f7941d; color: #fff; font-weight: 800; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; margin-left: 4px;">Nagad</span>
+          <span style="background: #0047AB; color: #fff; font-weight: 800; font-size: 0.72rem; padding: 2px 8px; border-radius: 4px; margin-left: 4px;">Cash on Delivery</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       SIDE DRAWERS (CART & WISHLIST)
+       ========================================================================== -->
+  <!-- Cart Backdrop & Drawer -->
+  <div class="drawer-backdrop" id="cart-backdrop"></div>
+  <aside class="side-drawer" id="cart-drawer" aria-label="Shopping Cart Drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <i class="fas fa-shopping-bag" style="color: var(--primary);"></i>
+        <span>Shopping Bag (<span class="cart-badge-count">0</span>)</span>
+      </div>
+      <button class="drawer-close" id="close-cart-btn" aria-label="Close Cart"><i class="fas fa-times"></i></button>
+    </div>
+
+    <!-- Delivery Note -->
+    <div style="background: var(--bg-surface); padding: 0.65rem 1rem; border-bottom: 1px solid var(--border-color); font-size: 0.8rem; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between;">
+      <span><i class="fas fa-truck-fast" style="color: var(--primary); margin-right: 5px;"></i> Delivery: Dhaka ৳80 | Outside ৳150</span>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="drawer-body" id="cart-items-list">
+      <!-- Rendered dynamically via app.js -->
+    </div>
+
+    <!-- Cart Drawer Footer -->
+    <div class="drawer-footer">
+      <div class="coupon-box">
+        <input type="text" class="coupon-input" id="coupon-input" placeholder="Promo Code (DURO10)" />
+        <button class="coupon-btn" id="apply-coupon-btn">Apply</button>
+      </div>
+      <div id="coupon-msg" style="font-size: 0.78rem; margin-bottom: 0.5rem;"></div>
+
+      <div class="cart-summary-row">
+        <span>Estimated Subtotal</span>
+        <strong id="cart-subtotal">৳0</strong>
+      </div>
+      <div class="cart-summary-row" id="cart-discount-row" style="display: none; color: #059669;">
+        <span>Promo Discount</span>
+        <strong id="cart-discount-amount">-৳0</strong>
+      </div>
+      <div class="cart-summary-row">
+        <span>Delivery Charge</span>
+        <span id="cart-shipping-text" style="color: var(--primary); font-weight: 700; font-size: 0.8rem;">Dhaka ৳80 | Outside ৳150</span>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>Total Payable</span>
+        <span id="cart-total" style="color: var(--primary); font-size: 1.3rem;">৳0</span>
+      </div>
+
+      <button class="btn-checkout" id="btn-to-checkout">
+        Proceed To Checkout <i class="fas fa-arrow-right"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Wishlist Backdrop & Drawer -->
+  <div class="drawer-backdrop" id="wishlist-backdrop"></div>
+  <aside class="side-drawer" id="wishlist-drawer" aria-label="Wishlist Drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <i class="far fa-heart" style="color: var(--duro-red);"></i>
+        <span>My Saved Favorites (<span class="wishlist-badge-count">0</span>)</span>
+      </div>
+      <button class="drawer-close" id="close-wishlist-btn" aria-label="Close Wishlist"><i class="fas fa-times"></i></button>
+    </div>
+
+    <div class="drawer-body" id="wishlist-items-list">
+      <!-- Rendered dynamically via app.js -->
+    </div>
+  </aside>
+
+  <!-- ==========================================================================
+       MODALS: QUICK VIEW, SEARCH, CHECKOUT, SIZE GUIDE
+       ========================================================================== -->
+  <!-- Quick View Modal -->
+  <div class="modal-backdrop" id="quick-view-modal">
+    <div class="modal-card qv-modal-card">
+      <button class="modal-close" id="close-quick-view-btn" aria-label="Close"><i class="fas fa-times"></i></button>
+      <div id="quick-view-content">
+        <!-- Rendered dynamically via app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Predictive Instant Search Modal -->
+  <div class="modal-backdrop" id="search-modal">
+    <div class="modal-card search-modal-card">
+      <button class="modal-close" id="close-search-btn" aria-label="Close Search"><i class="fas fa-times"></i></button>
+      <div class="search-input-wrap">
+        <i class="fas fa-search"></i>
+        <input type="text" class="search-main-input" id="search-main-input" placeholder="Search by model, style (sneaker, chelsea, loafer, aero)..." autofocus />
+      </div>
+
+      <!-- Quick Search Tag Chips -->
+      <div class="search-tags">
+        <span style="font-size: 0.75rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">Trending:</span>
+        <button class="search-tag-chip" data-query="Sneaker">Sneakers</button>
+        <button class="search-tag-chip" data-query="Chelsea">Chelsea Boots</button>
+        <button class="search-tag-chip" data-query="Loafer">Old Money Loafers</button>
+        <button class="search-tag-chip" data-query="Aero">Aero Runners</button>
+        <button class="search-tag-chip" data-query="Sandal">Comfort Sandals</button>
+      </div>
+
+      <!-- Results List -->
+      <div class="search-results-list" id="search-results-list">
+        <!-- Dynamically rendered -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Size Guide Modal -->
+  <div class="modal-backdrop" id="size-guide-modal">
+    <div class="modal-card" style="max-width: 650px; padding: 2.25rem;">
+      <button class="modal-close" id="close-size-guide-btn" aria-label="Close Size Guide"><i class="fas fa-times"></i></button>
+      <div style="text-align: center; margin-bottom: 1.5rem;">
+        <span class="hero-pill"><i class="fas fa-ruler"></i> OFFICIAL MEASUREMENT CHART</span>
+        <h3 style="font-family: var(--font-heading); font-size: 1.5rem; font-weight: 800; margin-top: 0.5rem;">DURO Universal Shoe Size Guide</h3>
+        <p style="color: var(--text-muted); font-size: 0.88rem;">All DURO footwear fits true to international and European standards.</p>
+      </div>
+
+      <div style="overflow-x: auto; margin-bottom: 1.5rem;">
+        <table style="width: 100%; border-collapse: collapse; text-align: center; font-size: 0.88rem;">
+          <thead>
+            <tr style="background: var(--bg-surface); border-bottom: 2px solid var(--border-color);">
+              <th style="padding: 10px; font-weight: 800;">EU Size</th>
+              <th style="padding: 10px; font-weight: 800;">Foot Length (CM)</th>
+              <th style="padding: 10px; font-weight: 800;">Inches</th>
+              <th style="padding: 10px; font-weight: 800;">Fitting Guide</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 8px; font-weight: 800; color: var(--primary);">38</td><td>24.0 cm</td><td>9.4"</td><td>Regular Fit</td></tr>
+            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 8px; font-weight: 800; color: var(--primary);">40</td><td>25.0 cm</td><td>9.8"</td><td>Regular Fit</td></tr>
+            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 8px; font-weight: 800; color: var(--primary);">41</td><td>25.5 cm</td><td>10.0"</td><td>Regular Fit</td></tr>
+            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 8px; font-weight: 800; color: var(--primary);">42</td><td>26.5 cm</td><td>10.4"</td><td>Regular Fit</td></tr>
+            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 8px; font-weight: 800; color: var(--primary);">43</td><td>27.0 cm</td><td>10.6"</td><td>Regular Fit</td></tr>
+            <tr style="border-bottom: 1px solid var(--border-color);"><td style="padding: 8px; font-weight: 800; color: var(--primary);">44</td><td>28.0 cm</td><td>11.0"</td><td>Wide Fit</td></tr>
+            <tr><td style="padding: 8px; font-weight: 800; color: var(--primary);">45</td><td>29.0 cm</td><td>11.4"</td><td>Wide Fit</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div style="background: var(--bg-surface); border-radius: var(--radius-md); padding: 1rem; font-size: 0.82rem; color: var(--text-muted); display: flex; gap: 0.75rem; align-items: flex-start;">
+        <i class="fas fa-lightbulb" style="color: var(--duro-gold); font-size: 1.1rem; margin-top: 2px;"></i>
+        <div>
+          <strong>Pro Sizing Tip:</strong> Order your standard sneaker size. If you encounter any sizing difference, enjoy our hassle-free 3-day doorstep size exchange.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Write a Review Modal -->
+  <div class="modal-backdrop" id="review-modal">
+    <div class="modal-card" style="max-width: 500px; padding: 2rem; background: #ffffff; box-shadow: 0 25px 60px rgba(0,0,0,0.3);">
+      <button class="modal-close" id="close-review-modal-btn" aria-label="Close Review Modal"><i class="fas fa-times"></i></button>
+      <div style="text-align: center; margin-bottom: 1.25rem;">
+        <span class="auth-brand-badge" style="display: inline-flex; align-items: center; gap: 0.35rem; background: rgba(11, 60, 116, 0.08); color: var(--primary); padding: 0.35rem 0.85rem; border-radius: 999px; font-size: 0.75rem; font-weight: 800; text-transform: uppercase; margin-bottom: 0.5rem;">
+          <i class="fas fa-star" style="color: #f59e0b;"></i> Customer Feedback
+        </span>
+        <h3 style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 900; margin-bottom: 0.25rem;">Write a Product Review</h3>
+        <p style="color: var(--text-muted); font-size: 0.82rem;">Share your authentic experience with DURO Footwear</p>
+      </div>
+
+      <form id="submit-review-form">
+        <!-- Shoe Selection -->
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.35rem;">Select Shoe / Product *</label>
+          <select id="review-product-select" required style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color); background: var(--bg-surface); font-size: 0.85rem;">
+            <!-- Populated dynamically with DURO products -->
+          </select>
+        </div>
+
+        <!-- Rating Stars Selection -->
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.35rem;">Your Rating *</label>
+          <div id="review-star-rating-picker" style="display: flex; gap: 0.5rem; font-size: 1.5rem; color: #f59e0b; cursor: pointer; align-items: center;">
+            <i class="fas fa-star star-pick" data-val="1"></i>
+            <i class="fas fa-star star-pick" data-val="2"></i>
+            <i class="fas fa-star star-pick" data-val="3"></i>
+            <i class="fas fa-star star-pick" data-val="4"></i>
+            <i class="fas fa-star star-pick" data-val="5"></i>
+            <span id="review-rating-label" style="font-size: 0.85rem; font-weight: 700; color: var(--text-main); margin-left: 0.5rem;">5.0 (Excellent)</span>
+          </div>
+          <input type="hidden" id="review-rating-value" value="5" />
+        </div>
+
+        <!-- Customer Name -->
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.35rem;">Your Full Name *</label>
+          <input type="text" id="review-user-name" required placeholder="e.g. Tanvir Ahmed" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color); background: var(--bg-surface); font-size: 0.85rem;" />
+        </div>
+
+        <!-- City / District -->
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.35rem;">City / District (Optional)</label>
+          <input type="text" id="review-user-city" placeholder="e.g. Banani, Dhaka / GEC Circle, Chittagong" style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color); background: var(--bg-surface); font-size: 0.85rem;" />
+        </div>
+
+        <!-- Review Comment -->
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; display: block; margin-bottom: 0.35rem;">Your Review / Feedback *</label>
+          <textarea id="review-comment" required rows="3" placeholder="Describe the comfort, leather finish, fit, sole bounce, or courier experience..." style="width: 100%; padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); border: 1.5px solid var(--border-color); background: var(--bg-surface); font-size: 0.85rem; resize: vertical;"></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; padding: 0.75rem; font-weight: 700; font-size: 0.9rem; border-radius: 6px;">
+          <i class="fas fa-paper-plane"></i> Submit Review
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Multi-Step Checkout Modal -->
+  <div class="modal-backdrop" id="checkout-modal">
+    <div class="modal-card checkout-card">
+      <button class="modal-close" id="close-checkout-btn" aria-label="Close Checkout"><i class="fas fa-times"></i></button>
+
+      <div id="checkout-body-content">
+        <div class="checkout-steps-bar">
+          <div class="checkout-step-indicator completed" id="step-ind-bag">
+            <div class="step-num"><i class="fas fa-check"></i></div>
+            <span class="step-name">Bag</span>
+          </div>
+          <div class="checkout-step-indicator active" id="step-ind-shipping">
+            <div class="step-num">2</div>
+            <span class="step-name">Shipping</span>
+          </div>
+          <div class="checkout-step-indicator" id="step-ind-payment">
+            <div class="step-num">3</div>
+            <span class="step-name">Payment</span>
+          </div>
+        </div>
+
+        <!-- STEP 1: SHIPPING & ADDRESS FORM -->
+        <div id="checkout-step-shipping">
+          <h3 style="font-family: var(--font-heading); font-size: 1.45rem; font-weight: 800; margin-bottom: 0.35rem;">Shipping Details</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">Provide your delivery address to proceed to the payment step.</p>
+
+          <!-- Order Items Review Box -->
+          <div style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 1rem 1.25rem; margin-bottom: 1.25rem;" id="checkout-items-summary">
+            <!-- Dynamically populated -->
+          </div>
+
+          <form id="checkout-shipping-form">
+            <div class="checkout-form-grid">
+              <div class="form-group">
+                <label class="form-label" for="chk-name">Full Name *</label>
+                <input type="text" class="form-input" id="chk-name" required placeholder="e.g. John Doe" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="chk-phone">Mobile Number *</label>
+                <input type="tel" class="form-input" id="chk-phone" required placeholder="017XXXXXXXX / 018XXXXXXXX" />
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="chk-email">Email Address (Optional)</label>
+                <input type="email" class="form-input" id="chk-email" placeholder="john@example.com" />
+              </div>
+
+              <div class="form-group full-width">
+                <div class="delivery-picker-wrap">
+                  <label class="delivery-card active" id="deliv-opt-dhaka">
+                    <input type="radio" name="chk-delivery-choice" value="Inside Dhaka" data-fee="80" checked />
+                    <div class="deliv-card-content">
+                      <div class="deliv-card-header">
+                        <span class="deliv-zone-title"><i class="fas fa-city" style="color: var(--primary);"></i> Inside Dhaka</span>
+                        <span class="deliv-zone-price">৳80</span>
+                      </div>
+                      <span class="deliv-zone-time">Express 24 - 48 Hours Delivery</span>
+                    </div>
+                  </label>
+
+                  <label class="delivery-card" id="deliv-opt-outside">
+                    <input type="radio" name="chk-delivery-choice" value="Outside Dhaka" data-fee="150" />
+                    <div class="deliv-card-content">
+                      <div class="deliv-card-header">
+                        <span class="deliv-zone-title"><i class="fas fa-truck-ramp-box" style="color: var(--primary);"></i> Outside Dhaka</span>
+                        <span class="deliv-zone-price">৳150</span>
+                      </div>
+                      <span class="deliv-zone-time">All Bangladesh 2 - 4 Days Delivery</span>
+                    </div>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="chk-address">Full Street Address (House, Road, Area) *</label>
+                <input type="text" class="form-input" id="chk-address" required placeholder="e.g. House 14, Road 7, Block C, Banani, Dhaka" />
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label">Select Payment Preference *</label>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.75rem; margin-top: 0.25rem;">
+                  <label class="payment-choice-card active" id="pay-opt-cod" style="border: 2px solid var(--primary); background: var(--primary-light); padding: 0.85rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; gap: 0.35rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <input type="radio" name="payment-method" value="Cash on Delivery" checked />
+                      <span>💵 Cash on Delivery (COD)</span>
+                    </div>
+                    <span style="font-size: 0.75rem; color: var(--primary); font-weight: 600; padding-left: 1.5rem;">
+                      * Advance delivery charge (৳80/৳150) required to confirm
+                    </span>
+                  </label>
+                  <label class="payment-choice-card" id="pay-opt-online" style="border: 1px solid var(--border-color); background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-sm); font-size: 0.85rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; gap: 0.35rem;">
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                      <input type="radio" name="payment-method" value="bKash / Nagad Full Payment" />
+                      <span>📱 bKash / Nagad Full Online Payment</span>
+                    </div>
+                    <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500; padding-left: 1.5rem;">
+                      Pay 100% amount upfront via bKash or Nagad
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-checkout" style="margin-top: 1.5rem; padding: 1rem; font-size: 1.05rem;">
+              Proceed to Payment <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+        </div>
+
+        <!-- STEP 2: ADVANCE DELIVERY PAYMENT / BKASH-NAGAD GATEWAY -->
+        <div id="checkout-step-payment" style="display: none;">
+          <h3 style="font-family: var(--font-heading); font-size: 1.45rem; font-weight: 800; margin-bottom: 0.35rem;">Advance Delivery Charge Payment</h3>
+          <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 1.25rem;">
+            As per DURO policy, please pay the delivery charge in advance to confirm your order. The remaining product price will be paid upon doorstep delivery.
+          </p>
+
+          <!-- Payment Breakdown Card -->
+          <div style="background: var(--bg-surface); border: 2px solid var(--primary); border-radius: var(--radius-md); padding: 1.15rem 1.25rem; margin-bottom: 1.25rem;">
+            <div style="display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 0.4rem; color: var(--text-muted);">
+              <span>Items Total:</span>
+              <strong id="pay-breakdown-subtotal">৳0</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.88rem; margin-bottom: 0.6rem; color: var(--text-muted); border-bottom: 1px dashed var(--border-color); padding-bottom: 0.5rem;">
+              <span id="pay-breakdown-zone-name">Delivery Charge (Inside Dhaka):</span>
+              <strong id="pay-breakdown-deliv-fee" style="color: var(--primary);">৳80</strong>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.4rem; background: #ecfdf5; padding: 0.6rem 0.85rem; border-radius: 6px; border: 1px solid #a7f3d0;">
+              <div>
+                <strong style="color: #065f46; font-size: 0.92rem; display: block;">⚡ Pay In Advance Right Now:</strong>
+                <span style="font-size: 0.75rem; color: #047857;" id="pay-advance-note">Advance Delivery Fee</span>
+              </div>
+              <span id="pay-breakdown-advance-amount" style="font-size: 1.35rem; font-weight: 900; color: #059669;">৳80</span>
+            </div>
+            <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-top: 0.5rem; color: var(--text-muted);">
+              <span>Due on Delivery (Cash to courier):</span>
+              <strong id="pay-breakdown-due-amount">৳0</strong>
+            </div>
+          </div>
+
+          <!-- Official bKash & Nagad Box -->
+          <div style="background: linear-gradient(135deg, #fdf2f8 0%, #fff7ed 100%); border: 1.5px solid #fbcfe8; border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.25rem;">
+            <div style="display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.75rem;">
+              <span style="background: #e11d48; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.05em;">bKash</span>
+              <span style="background: #ea580c; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 0.25rem 0.65rem; border-radius: 4px; letter-spacing: 0.05em;">Nagad</span>
+              <span style="font-size: 0.82rem; font-weight: 800; color: #1e293b;">Official Merchant Number:</span>
+              <strong style="font-size: 1rem; color: #0f172a; font-family: monospace; background: #fff; padding: 0.2rem 0.6rem; border-radius: 4px; border: 1px solid #cbd5e1;">01700-123456</strong>
+            </div>
+
+            <p style="font-size: 0.82rem; color: #475569; line-height: 1.5; margin-bottom: 1rem;">
+              Please send <strong id="pay-instruction-amount" style="color: #e11d48;">৳80</strong> via bKash or Nagad <strong>"Send Money"</strong> or <strong>"Payment"</strong> to the number above, then enter your sender number and Transaction ID (TrxID) below to confirm your order.
+            </p>
+
+            <form id="checkout-payment-confirm-form">
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem;">
+                <div class="form-group">
+                  <label class="form-label" style="font-size: 0.78rem;">Sender bKash / Nagad Number *</label>
+                  <input type="tel" class="form-input" id="pay-sender-number" required placeholder="017XXXXXXXX" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" style="font-size: 0.78rem;">Transaction ID (TrxID) *</label>
+                  <input type="text" class="form-input" id="pay-trxid" required placeholder="e.g. BL98XK20" style="text-transform: uppercase;" />
+                </div>
+              </div>
+
+              <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+                <button type="button" class="btn-outline-light" id="btn-back-to-shipping" style="padding: 0.85rem 1.25rem; font-size: 0.88rem;">
+                  <i class="fas fa-arrow-left"></i> Back
+                </button>
+                <button type="submit" class="btn-checkout" style="flex: 1; padding: 0.85rem; font-size: 1rem; background: linear-gradient(135deg, #059669 0%, #047857 100%);">
+                  <i class="fas fa-circle-check"></i> Verify & Confirm Order
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- STEP 3: ORDER SUCCESS SCREEN -->
+        <div id="checkout-step-success" style="display: none;">
+          <!-- Dynamically populated via app.js -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       LUXURY AUTH MODAL (SIGN IN, SIGN UP BELOW & ROLE-BASED ADMIN UNLOCK)
+       ========================================================================== -->
+  <div class="modal-backdrop" id="auth-modal">
+    <!-- Auth Card -->
+    <div class="auth-modal-card" id="auth-modal-card">
+      <button class="modal-close" id="close-auth-btn"><i class="fas fa-times"></i></button>
+
+      <!-- VIEW 1: SIGN IN -->
+      <div id="auth-signin-view">
+        <div class="auth-header">
+          <div style="text-align: center; margin-bottom: 0.85rem;">
+            <img src="assets/images/logo/duro_logo_blue.jpg" alt="DURO Logo" style="height: 42px; border-radius: var(--radius-sm); box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-color);" />
+          </div>
+          <h3 class="auth-title">Welcome to DURO</h3>
+          <p class="auth-subtitle">Sign in to manage your orders, wishlist & unlocked perks</p>
+        </div>
+
+        <form id="auth-signin-form">
+          <div class="auth-input-group">
+            <input type="email" class="auth-input" id="signin-email" required placeholder="Email or Gmail address" />
+            <i class="far fa-envelope auth-input-icon"></i>
+          </div>
+
+          <div class="auth-input-group">
+            <input type="password" class="auth-input" id="signin-password" required placeholder="Password" />
+            <i class="fas fa-lock auth-input-icon"></i>
+            <button type="button" class="auth-eye-btn" onclick="window.toggleAuthPass('signin-password', this)">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+
+          <div class="auth-options-row">
+            <label class="auth-remember">
+              <input type="checkbox" id="signin-remember" checked />
+              <span>Remember me</span>
+            </label>
+            <a href="javascript:void(0)" class="auth-forgot-link" onclick="showToast('Password reset link sent to your email.', 'fa-paper-plane')">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-auth-submit">
+            Sign In <i class="fas fa-arrow-right"></i>
+          </button>
+
+          <div id="auth-error-msg" style="color: var(--duro-red); font-size: 0.82rem; font-weight: 700; margin-top: 0.85rem; text-align: center;"></div>
+        </form>
+
+        <div class="auth-divider">or continue with</div>
+
+        <button type="button" class="btn-auth-google" id="btn-google-signin">
+          <svg width="18" height="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17z"/><path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.1-6.72-4.93H1.25v3.15C3.26 21.36 7.33 24 12 24z"/><path fill="#FBBC05" d="M5.28 14.27c-.25-.72-.38-1.49-.38-2.27s.13-1.55.38-2.27V6.58H1.25C.45 8.18 0 9.99 0 12s.45 3.82 1.25 5.42l4.03-3.15z"/><path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.33 0 3.26 2.64 1.25 6.58l4.03 3.15c.95-2.83 3.6-4.98 6.72-4.98z"/></svg>
+          Continue with Google
+        </button>
+
+        <!-- SIGN UP TRIGGER POSITIONED CLEANLY AT THE BOTTOM -->
+        <div class="auth-switch-box">
+          <span>Don't have an account?</span>
+          <button type="button" class="auth-switch-btn" id="btn-show-signup">Create Account (Sign Up)</button>
+        </div>
+
+        <!-- Direct Admin Control Center Access -->
+        <div style="margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px dashed var(--border-color); text-align: center;">
+          <button type="button" id="btn-quick-admin-login" style="background: none; border: none; color: var(--primary); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
+            <i class="fas fa-shield-halved"></i> Store Manager & Admin Portal Access
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 2: SIGN UP (POSITIONED BELOW / ACCESSIBLE FROM BOTTOM) -->
+      <div id="auth-signup-view" style="display: none;">
+        <div class="auth-header">
+          <div style="text-align: center; margin-bottom: 0.85rem;">
+            <img src="assets/images/logo/duro_logo_blue.jpg" alt="DURO Logo" style="height: 42px; border-radius: var(--radius-sm); box-shadow: 0 4px 15px rgba(0,0,0,0.1); border: 1px solid var(--border-color);" />
+          </div>
+          <h3 class="auth-title">Create DURO Account</h3>
+          <p class="auth-subtitle">Join the DURO club for faster checkout & drop access</p>
+        </div>
+
+        <form id="auth-signup-form">
+          <div class="auth-input-group">
+            <input type="text" class="auth-input" id="signup-name" required placeholder="Full Name" />
+            <i class="far fa-user auth-input-icon"></i>
+          </div>
+
+          <div class="auth-input-group">
+            <input type="tel" class="auth-input" id="signup-phone" required placeholder="Mobile Number (e.g. 017XXXXXXXX)" />
+            <i class="fas fa-phone auth-input-icon"></i>
+          </div>
+
+          <div class="auth-input-group">
+            <input type="email" class="auth-input" id="signup-email" required placeholder="Gmail / Email Address" />
+            <i class="far fa-envelope auth-input-icon"></i>
+          </div>
+
+          <div class="auth-input-group">
+            <input type="password" class="auth-input" id="signup-password" required placeholder="Create Password" />
+            <i class="fas fa-lock auth-input-icon"></i>
+            <button type="button" class="auth-eye-btn" onclick="window.toggleAuthPass('signup-password', this)">
+              <i class="far fa-eye"></i>
+            </button>
+          </div>
+
+          <button type="submit" class="btn-auth-submit" style="background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);">
+            Create Account <i class="fas fa-arrow-right"></i>
+          </button>
+        </form>
+
+        <div class="auth-switch-box">
+          <span>Already have an account?</span>
+          <button type="button" class="auth-switch-btn" id="btn-show-signin">Sign In</button>
+        </div>
+      </div>
+
+      <!-- VIEW 3: CUSTOMER ACCOUNT PROFILE -->
+      <div id="auth-customer-view" style="display: none;">
+        <div class="auth-header" style="margin-bottom: 1.25rem;">
+          <div class="auth-logo-badge" style="background: #d1fae5; color: #059669;">
+            <i class="fas fa-user-check"></i>
+          </div>
+          <h3 class="auth-title" id="cust-profile-name">Customer Profile</h3>
+          <p class="auth-subtitle" id="cust-profile-email">customer@example.com</p>
+        </div>
+
+        <h4 style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 800; margin-bottom: 0.75rem;">
+          <i class="fas fa-receipt" style="color: var(--primary);"></i> My Order History (<span id="cust-orders-count">0</span>)
+        </h4>
+
+        <div style="max-height: 240px; overflow-y: auto; margin-bottom: 1.5rem;" id="cust-orders-list">
+          <!-- Dynamically populated -->
+        </div>
+
+        <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
+          <button type="button" id="btn-cust-switch-to-admin" style="flex: 1; padding: 0.65rem; font-size: 0.8rem; background: rgba(11, 60, 116, 0.08); color: var(--primary); border: 1px solid rgba(11, 60, 116, 0.2); border-radius: var(--radius-sm); font-weight: 700; cursor: pointer;">
+            <i class="fas fa-shield-halved"></i> Admin Control Center
+          </button>
+          <button type="button" class="btn-outline-light" id="btn-customer-logout-main" style="padding: 0.65rem 1rem; color: var(--duro-red); border-color: var(--duro-red); font-size: 0.8rem;">
+            Sign Out <i class="fas fa-arrow-right-from-bracket"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- VIEW 4: ROLE-BASED ADMIN CONTROL CENTER (UNLOCKED ONLY ON AUTHORIZED GMAIL LOGIN) -->
+      <div id="auth-admin-view" style="display: none;">
+        <div class="admin-header">
+          <div class="admin-title-wrap">
+            <span class="marquee-badge" style="background: #059669;">VERIFIED ADMINISTRATOR</span>
+            <h3 style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 900; margin: 0;">DURO Control Center</h3>
+            <span id="active-admin-email-tag" style="font-size: 0.8rem; color: var(--text-muted); font-weight: 600;"></span>
+          </div>
+
+          <div style="display: flex; gap: 0.75rem; align-items: center;">
+            <button class="btn-primary" id="btn-admin-preview" style="padding: 0.55rem 1.25rem; font-size: 0.82rem; background: #059669;">
+              <i class="fas fa-eye"></i> Live Store Preview
+            </button>
+            <button class="btn-outline-light" id="btn-admin-logout" style="padding: 0.55rem 1rem; font-size: 0.82rem; color: var(--duro-red); border-color: var(--duro-red);">
+              <i class="fas fa-arrow-right-from-bracket"></i> Sign Out
+            </button>
+          </div>
+        </div>
+
+        <!-- Admin Navigation Tabs -->
+        <div class="admin-tabs-bar">
+          <button class="admin-tab-btn active" data-tab="tab-orders">
+            <i class="fas fa-boxes-packing"></i> Orders Dashboard (<span id="admin-orders-count-badge">0</span>)
+          </button>
+          <button class="admin-tab-btn" data-tab="tab-products">
+            <i class="fas fa-shoe-prints"></i> Products & Images
+          </button>
+          <button class="admin-tab-btn" data-tab="tab-flashsale">
+            <i class="fas fa-bolt" style="color: #f59e0b;"></i> Flash Sale Manager
+          </button>
+          <button class="admin-tab-btn" data-tab="tab-banners">
+            <i class="fas fa-bullhorn"></i> Events & Banners
+          </button>
+          <button class="admin-tab-btn" data-tab="tab-team">
+            <i class="fas fa-users-gear"></i> Admin Team Access
+          </button>
+          <button class="admin-tab-btn" data-tab="tab-reviews">
+            <i class="fas fa-star" style="color: #f59e0b;"></i> Customer Reviews (<span id="admin-reviews-count-badge">0</span>)
+          </button>
+        </div>
+
+        <!-- TAB 1: ORDERS DASHBOARD -->
+        <div class="admin-tab-panel active" id="tab-orders">
+          <div class="admin-stats-grid">
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon"><i class="fas fa-shopping-cart"></i></div>
+              <div class="admin-stat-info">
+                <h5>Total Orders</h5>
+                <h3 id="stat-total-orders">0</h3>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon" style="background: #fef3c7; color: #b45309;"><i class="fas fa-clock"></i></div>
+              <div class="admin-stat-info">
+                <h5>Waiting for Approval</h5>
+                <h3 id="stat-pending-orders">0</h3>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon" style="background: #d1fae5; color: #047857;"><i class="fas fa-circle-check"></i></div>
+              <div class="admin-stat-info">
+                <h5>Confirmed / Delivered</h5>
+                <h3 id="stat-delivered-orders">0</h3>
+              </div>
+            </div>
+            <div class="admin-stat-card">
+              <div class="admin-stat-icon" style="background: #e0e7ff; color: #4338ca;"><i class="fas fa-sack-dollar"></i></div>
+              <div class="admin-stat-info">
+                <h5>Total Sales Volume</h5>
+                <h3 id="stat-total-sales">৳0</h3>
+              </div>
+            </div>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Order ID</th>
+                  <th>Customer & Mobile</th>
+                  <th>Address & Zone</th>
+                  <th>Items & Sizes</th>
+                  <th>Total Amount</th>
+                  <th>Payment</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-orders-table-body">
+                <!-- Dynamically populated via app.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2: PRODUCTS & IMAGES (WITH EDITING & 4-IMAGE SLOTS) -->
+        <div class="admin-tab-panel" id="tab-products">
+          <div class="admin-form-box">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+              <h4 id="admin-product-form-title" style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; margin: 0;">
+                <i class="fas fa-plus-circle" style="color: var(--primary);"></i> Add New Shoe / Product
+              </h4>
+              <button type="button" class="btn-outline-light" id="btn-cancel-product-edit" style="display: none; padding: 0.35rem 0.85rem; font-size: 0.78rem;">
+                <i class="fas fa-times"></i> Cancel Edit
+              </button>
+            </div>
+
+            <form id="admin-add-product-form">
+              <input type="hidden" id="adm-p-edit-id" value="" />
+              <div class="admin-form-grid">
+                <div class="form-group">
+                  <label class="form-label">Shoe Model Title *</label>
+                  <input type="text" class="form-input" id="adm-p-title" required placeholder="e.g. DURO Velocity Runner - Prime White" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Category *</label>
+                  <select class="form-input" id="adm-p-category">
+                    <option value="sneakers">Athletic & Sneakers</option>
+                    <option value="boots">Chelsea Boots</option>
+                    <option value="loafers">Old Money Loafers</option>
+                    <option value="sandals">Sliders & Comfort</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Selling Price (BDT ৳) *</label>
+                  <input type="number" class="form-input" id="adm-p-price" required placeholder="e.g. 1850" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Compare / Strike Price (BDT ৳)</label>
+                  <input type="number" class="form-input" id="adm-p-compare" placeholder="e.g. 2450" />
+                </div>
+              </div>
+
+              <!-- 4-Image Attachment Slots -->
+              <div style="margin-top: 1.25rem;">
+                <label class="form-label" style="margin-bottom: 0.6rem; display: block; font-weight: 800;">
+                  <i class="fas fa-images" style="color: var(--primary); margin-right: 5px;"></i> Product Gallery Images (Provide 1 to 4 Images — Image 1 is the Main View)
+                </label>
+                <div class="admin-images-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;">
+                  <!-- Image 1: Main View -->
+                  <div class="admin-img-slot" style="background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-md); border: 2px dashed var(--primary);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                      <span style="font-size: 0.78rem; font-weight: 800; color: var(--primary);"><i class="fas fa-star"></i> Image 1 (Main View *)</span>
+                    </div>
+                    <input type="text" class="form-input" id="adm-p-img1" required placeholder="Image 1 link or URL" style="font-size: 0.78rem; padding: 0.5rem;" />
+                    <div style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                      <label class="btn-outline-light" style="font-size: 0.72rem; padding: 0.35rem 0.65rem; cursor: pointer; flex: 1; text-align: center;">
+                        <i class="fas fa-paperclip"></i> Attach File
+                        <input type="file" accept="image/*" class="admin-file-attach" data-target="adm-p-img1" style="display: none;" />
+                      </label>
+                      <div class="admin-slot-preview" id="preview-img1" style="width: 38px; height: 38px; border-radius: 4px; border: 1px solid var(--border-color); overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center;">
+                        <i class="far fa-image" style="color: #cbd5e1; font-size: 0.9rem;"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Image 2 -->
+                  <div class="admin-img-slot" style="background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-md); border: 1px dashed var(--border-color);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                      <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">Image 2 (Optional)</span>
+                    </div>
+                    <input type="text" class="form-input" id="adm-p-img2" placeholder="Image 2 link or URL" style="font-size: 0.78rem; padding: 0.5rem;" />
+                    <div style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                      <label class="btn-outline-light" style="font-size: 0.72rem; padding: 0.35rem 0.65rem; cursor: pointer; flex: 1; text-align: center;">
+                        <i class="fas fa-paperclip"></i> Attach File
+                        <input type="file" accept="image/*" class="admin-file-attach" data-target="adm-p-img2" style="display: none;" />
+                      </label>
+                      <div class="admin-slot-preview" id="preview-img2" style="width: 38px; height: 38px; border-radius: 4px; border: 1px solid var(--border-color); overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center;">
+                        <i class="far fa-image" style="color: #cbd5e1; font-size: 0.9rem;"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Image 3 -->
+                  <div class="admin-img-slot" style="background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-md); border: 1px dashed var(--border-color);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                      <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">Image 3 (Optional)</span>
+                    </div>
+                    <input type="text" class="form-input" id="adm-p-img3" placeholder="Image 3 link or URL" style="font-size: 0.78rem; padding: 0.5rem;" />
+                    <div style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                      <label class="btn-outline-light" style="font-size: 0.72rem; padding: 0.35rem 0.65rem; cursor: pointer; flex: 1; text-align: center;">
+                        <i class="fas fa-paperclip"></i> Attach File
+                        <input type="file" accept="image/*" class="admin-file-attach" data-target="adm-p-img3" style="display: none;" />
+                      </label>
+                      <div class="admin-slot-preview" id="preview-img3" style="width: 38px; height: 38px; border-radius: 4px; border: 1px solid var(--border-color); overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center;">
+                        <i class="far fa-image" style="color: #cbd5e1; font-size: 0.9rem;"></i>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Image 4 -->
+                  <div class="admin-img-slot" style="background: var(--bg-surface); padding: 0.85rem; border-radius: var(--radius-md); border: 1px dashed var(--border-color);">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
+                      <span style="font-size: 0.78rem; font-weight: 700; color: var(--text-muted);">Image 4 (Optional)</span>
+                    </div>
+                    <input type="text" class="form-input" id="adm-p-img4" placeholder="Image 4 link or URL" style="font-size: 0.78rem; padding: 0.5rem;" />
+                    <div style="margin-top: 0.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                      <label class="btn-outline-light" style="font-size: 0.72rem; padding: 0.35rem 0.65rem; cursor: pointer; flex: 1; text-align: center;">
+                        <i class="fas fa-paperclip"></i> Attach File
+                        <input type="file" accept="image/*" class="admin-file-attach" data-target="adm-p-img4" style="display: none;" />
+                      </label>
+                      <div class="admin-slot-preview" id="preview-img4" style="width: 38px; height: 38px; border-radius: 4px; border: 1px solid var(--border-color); overflow: hidden; background: #fff; display: flex; align-items: center; justify-content: center;">
+                        <i class="far fa-image" style="color: #cbd5e1; font-size: 0.9rem;"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end; gap: 0.75rem;">
+                <button type="submit" class="btn-primary" id="btn-save-product-submit" style="padding: 0.7rem 2rem;">
+                  <i class="fas fa-save"></i> <span id="btn-save-product-text">Save Product</span>
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; margin-bottom: 0.75rem;">
+            Active Catalog Products (<span id="admin-product-count">0</span>)
+          </h4>
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Thumbnail</th>
+                  <th>Model Title</th>
+                  <th>Category</th>
+                  <th>Price</th>
+                  <th>Sizes</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-table-body">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 2.5: FLASH SALE MANAGER -->
+        <div class="admin-tab-panel" id="tab-flashsale">
+          <div class="admin-form-box">
+            <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem;">
+              <i class="fas fa-bolt" style="color: #f59e0b;"></i> Flash Sale Campaign Settings
+            </h4>
+            <form id="admin-flash-sale-form">
+              <div class="admin-form-grid">
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Campaign Headline *</label>
+                  <input type="text" class="form-input" id="adm-fs-title" required placeholder="e.g. LIMITED TIME FLASH SALE : Up to 35% Off" />
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Sub-headline / Offer Terms</label>
+                  <input type="text" class="form-input" id="adm-fs-subtitle" placeholder="e.g. Exclusive price reductions across signature runners and chelsea boots." />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Flash Sale End Time (Hours left)</label>
+                  <input type="number" class="form-input" id="adm-fs-hours" min="1" max="168" value="24" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Discount Badge Text</label>
+                  <input type="text" class="form-input" id="adm-fs-badge" value="UP TO 35% OFF" />
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Featured Flash Sale Product</label>
+                  <select class="form-input" id="adm-fs-product-select">
+                    <!-- Populated dynamically with product list -->
+                  </select>
+                </div>
+              </div>
+              <div style="margin-top: 1.25rem; display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn-primary" style="padding: 0.65rem 1.75rem; background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);">
+                  <i class="fas fa-check"></i> Update Flash Sale Campaign
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- TAB 3: BANNERS & EVENTS -->
+        <div class="admin-tab-panel" id="tab-banners">
+          <div class="admin-form-box">
+            <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; margin-bottom: 1rem;">
+              <i class="fas fa-bullhorn" style="color: var(--primary);"></i> Add Promotional Banner / Drop
+            </h4>
+            <form id="admin-add-banner-form">
+              <div class="admin-form-grid">
+                <div class="form-group">
+                  <label class="form-label">Event Badge Text</label>
+                  <input type="text" class="form-input" id="adm-b-badge" placeholder="e.g. EID EXCLUSIVE DROP" />
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Main Headline *</label>
+                  <input type="text" class="form-input" id="adm-b-title" required placeholder="e.g. REVOLUTIONARY FLYKNIT SPEED" />
+                </div>
+                <div class="form-group" style="grid-column: span 2;">
+                  <label class="form-label">Subtitle Description</label>
+                  <input type="text" class="form-input" id="adm-b-subtitle" placeholder="Short description" />
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Background Image URL *</label>
+                  <input type="text" class="form-input" id="adm-b-image" required placeholder="Image link" />
+                </div>
+              </div>
+              <div style="margin-top: 1rem; display: flex; justify-content: flex-end;">
+                <button type="submit" class="btn-primary" style="padding: 0.65rem 1.75rem;">
+                  <i class="fas fa-plus"></i> Add Banner
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <div id="admin-active-banners-list">
+            <!-- Active banners listed -->
+          </div>
+        </div>
+
+        <!-- TAB 4: ACCESS & TEAM MANAGEMENT -->
+        <div class="admin-tab-panel" id="tab-team">
+          <div class="admin-form-box" style="max-width: 600px;">
+            <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; margin-bottom: 0.5rem;">
+              <i class="fas fa-user-plus" style="color: var(--primary);"></i> Assign Admin Gmail Access
+            </h4>
+            <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.25rem;">
+              Users who sign in with any of these authorized Gmail addresses will automatically unlock this administrator control center.
+            </p>
+            <form id="admin-add-email-form" style="display: flex; gap: 0.5rem;">
+              <input type="email" class="form-input" id="new-admin-email-input" required placeholder="New admin Gmail address..." />
+              <button type="submit" class="btn-primary" style="white-space: nowrap;">Grant Access</button>
+            </form>
+          </div>
+
+          <h4 style="font-family: var(--font-heading); font-size: 1.1rem; font-weight: 800; margin-bottom: 0.75rem;">
+            Authorized Admin Gmail List
+          </h4>
+          <div class="admin-table-wrap" style="max-width: 650px;">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Gmail Address</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-emails-table-body">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB 6: CUSTOMER REVIEWS MANAGEMENT -->
+        <div class="admin-tab-panel" id="tab-reviews">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.25rem;">
+            <div>
+              <h4 style="font-family: var(--font-heading); font-size: 1.15rem; font-weight: 800; margin: 0 0 4px;">Authentic Customer Reviews</h4>
+              <p style="color: var(--text-muted); font-size: 0.8rem; margin: 0;">Only reviews actually submitted by customers appear here and across the store.</p>
+            </div>
+            <button class="btn-primary" onclick="document.getElementById('btn-open-review-modal')?.click()" style="padding: 0.45rem 1rem; font-size: 0.8rem; border-radius: 6px;">
+              <i class="fas fa-plus"></i> Add Customer Review
+            </button>
+          </div>
+
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Customer</th>
+                  <th>Product</th>
+                  <th>Rating</th>
+                  <th>Review Feedback</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-reviews-table-body">
+                <!-- Dynamically populated from duro_user_reviews -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MOBILE APP-STYLE BOTTOM NAVIGATION BAR
+       ========================================================================== -->
+  <nav class="mobile-app-bar" aria-label="Mobile Bottom Navigation">
+    <a href="#home" class="app-bar-item active">
+      <i class="fas fa-home"></i>
+      <span>Home</span>
+    </a>
+    <a href="#shop-section" class="app-bar-item" onclick="window.filterNavCat('all')">
+      <i class="fas fa-th-large"></i>
+      <span>Shop</span>
+    </a>
+    <button class="app-bar-item open-search-btn">
+      <i class="fas fa-search"></i>
+      <span>Search</span>
+    </button>
+    <button class="app-bar-item open-wishlist-btn">
+      <i class="far fa-heart"></i>
+      <span class="badge-count wishlist-badge-count" style="display: none; top: -6px; right: 8px;">0</span>
+      <span>Wishlist</span>
+    </button>
+    <button class="app-bar-item open-cart-btn">
+      <i class="fas fa-shopping-bag"></i>
+      <span class="badge-count cart-badge-count" style="display: none; top: -6px; right: 8px;">0</span>
+      <span>Bag</span>
+    </button>
+  </nav>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
