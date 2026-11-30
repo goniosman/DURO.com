@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2.1" />
 </head>
 <body>
 
@@ -552,9 +552,9 @@
   <div class="drawer-backdrop" id="cart-backdrop"></div>
   <aside class="side-drawer" id="cart-drawer" aria-label="Shopping Cart Drawer">
     <div class="drawer-header">
-      <div class="drawer-title">
+      <div class="drawer-title" style="white-space: nowrap;">
         <i class="fas fa-shopping-bag" style="color: var(--primary);"></i>
-        <span>Shopping Bag (<span class="cart-badge-count">0</span>)</span>
+        <span>Shopping Bag (<span id="cart-drawer-count">0</span>)</span>
       </div>
       <button class="drawer-close" id="close-cart-btn" aria-label="Close Cart"><i class="fas fa-times"></i></button>
     </div>
@@ -1499,7 +1499,7 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="assets/js/products.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="assets/js/products.js?v=2.1"></script>
+  <script src="assets/js/app.js?v=2.1"></script>
 </body>
 </html>

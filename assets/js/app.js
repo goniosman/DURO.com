@@ -683,10 +683,19 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function updateCartBadge() {
         const totalItems = state.cart.reduce((sum, item) => sum + item.quantity, 0);
-        document.querySelectorAll('.cart-badge-count').forEach(el => {
+        document.querySelectorAll('.badge-count.cart-badge-count, .cart-badge-count').forEach(el => {
             el.textContent = totalItems;
-            el.style.display = totalItems > 0 ? 'flex' : 'none';
+            if (el.classList.contains('badge-count')) {
+                el.style.display = totalItems > 0 ? 'flex' : 'none';
+            } else {
+                el.style.display = 'inline';
+            }
         });
+        const drawerCount = document.getElementById('cart-drawer-count');
+        if (drawerCount) {
+            drawerCount.textContent = totalItems;
+            drawerCount.style.display = 'inline';
+        }
     }
 
     function renderCart() {
@@ -789,6 +798,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // Drawer Toggles
     function openCartDrawer() {
+        renderCart();
         document.getElementById('cart-drawer')?.classList.add('active');
         document.getElementById('cart-backdrop')?.classList.add('active');
         document.body.style.overflow = 'hidden';
