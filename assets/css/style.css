@@ -2683,12 +2683,132 @@ body.dark-mode .save-percent {
   body {
     padding-bottom: 60px;
   }
+  .header-actions {
+    gap: 0.35rem;
+  }
+  .action-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+  .mobile-menu-toggle {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
+  }
+}
+
+/* ==========================================================================
+   MOBILE E-COMMERCE ADAPTATION (BATA BD / ZUQO STYLE COMPACT 2-COLUMN CARDS)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.65rem !important;
+  }
+  .product-card {
+    border-radius: 8px !important;
+    border: 1px solid var(--border-color) !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.04) !important;
+  }
+  .product-badge {
+    top: 6px !important;
+    left: 6px !important;
+    font-size: 0.55rem !important;
+    padding: 2px 5px !important;
+    border-radius: 3px !important;
+    letter-spacing: 0.02em !important;
+  }
+  .product-quick-actions {
+    top: 6px !important;
+    right: 6px !important;
+    gap: 0.25rem !important;
+  }
+  .product-quick-actions .btn-quick-view {
+    display: none !important;
+  }
+  .quick-btn {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 0.72rem !important;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12) !important;
+  }
+  .product-body {
+    padding: 0.55rem 0.6rem !important;
+  }
+  .product-category-tag {
+    font-size: 0.62rem !important;
+    margin-bottom: 2px !important;
+    letter-spacing: 0.04em !important;
+  }
+  .product-title {
+    font-size: 0.82rem !important;
+    line-height: 1.25 !important;
+    height: 2.5em !important;
+    margin-bottom: 4px !important;
+    font-weight: 600 !important;
+  }
+  .product-rating {
+    margin-bottom: 4px !important;
+    gap: 2px !important;
+    font-size: 0.68rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+  }
+  .product-rating .stars {
+    font-size: 0.6rem !important;
+  }
+  .product-rating .rating-count {
+    font-size: 0.65rem !important;
+  }
+  .product-price-row {
+    margin-bottom: 0.5rem !important;
+    gap: 0.3rem !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+  }
+  .current-price {
+    font-size: 0.95rem !important;
+    font-weight: 800 !important;
+  }
+  .original-price {
+    font-size: 0.72rem !important;
+  }
+  .save-percent {
+    font-size: 0.62rem !important;
+    padding: 1px 4px !important;
+    border-radius: 3px !important;
+  }
+  .btn-add-cart {
+    padding: 0.4rem 0.5rem !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    height: 32px !important;
+    border-radius: 4px !important;
+    gap: 0.3rem !important;
+    white-space: nowrap !important;
+    letter-spacing: 0.02em !important;
+  }
 }
 
 @media (max-width: 599px) {
   .products-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.75rem;
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+  .product-body {
+    padding: 0.5rem 0.55rem !important;
+  }
+  .product-title {
+    font-size: 0.78rem !important;
+  }
+  .current-price {
+    font-size: 0.88rem !important;
+  }
+  .btn-add-cart {
+    font-size: 0.68rem !important;
+    height: 30px !important;
+    padding: 0.35rem 0.45rem !important;
   }
   .category-grid {
     grid-template-columns: 1fr;

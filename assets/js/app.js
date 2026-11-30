@@ -380,10 +380,10 @@ document.addEventListener('DOMContentLoaded', () => {
                             ${pCount > 0 ? `
                                 <span class="stars" style="color: #f59e0b;">${renderStarRating(pAvg)}</span>
                                 <span style="font-weight: 700; margin-left: 2px;">${pAvg.toFixed(1)}</span>
-                                <span class="rating-count">(${pCount} ${pCount === 1 ? 'review' : 'reviews'})</span>
+                                <span class="rating-count">(${pCount})</span>
                             ` : `
                                 <span class="stars" style="color: #cbd5e1;"><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
-                                <span class="rating-count" style="color: var(--text-muted); font-size: 0.75rem;">(No reviews yet)</span>
+                                <span class="rating-count" style="color: var(--text-muted); font-size: 0.72rem;">(0)</span>
                             `}
                         </div>
                         <div class="product-price-row">
@@ -392,7 +392,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <span class="save-percent">-${discountPct}%</span>
                         </div>
                         <button class="btn-add-cart" data-id="${p.id}">
-                            <i class="fas fa-shopping-bag"></i> Select Size & Buy
+                            <i class="fas fa-shopping-bag"></i> <span>Select Size</span>
                         </button>
                     </div>
                 </div>
