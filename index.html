@@ -17,7 +17,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.4" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2.5" />
 </head>
 <body>
 
@@ -991,7 +991,7 @@
               <input type="checkbox" id="signin-remember" checked />
               <span>Remember me</span>
             </label>
-            <a href="javascript:void(0)" class="auth-forgot-link" onclick="showToast('Password reset link sent to your email.', 'fa-paper-plane')">Forgot password?</a>
+            <a href="javascript:void(0)" class="auth-forgot-link" onclick="showToast('Password reset is not available yet. Call 01854-635031 for help.', 'fa-phone')">Forgot password?</a>
           </div>
 
           <button type="submit" class="btn-auth-submit">
@@ -1014,12 +1014,6 @@
           <button type="button" class="auth-switch-btn" id="btn-show-signup">Create Account (Sign Up)</button>
         </div>
 
-        <!-- Direct Admin Control Center Access -->
-        <div style="margin-top: 0.85rem; padding-top: 0.85rem; border-top: 1px dashed var(--border-color); text-align: center;">
-          <button type="button" id="btn-quick-admin-login" style="background: none; border: none; color: var(--primary); font-size: 0.8rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;">
-            <i class="fas fa-shield-halved"></i> Store Manager & Admin Portal Access
-          </button>
-        </div>
       </div>
 
       <!-- VIEW 2: SIGN UP (POSITIONED BELOW / ACCESSIBLE FROM BOTTOM) -->
@@ -1086,9 +1080,6 @@
         </div>
 
         <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-          <button type="button" id="btn-cust-switch-to-admin" style="flex: 1; padding: 0.65rem; font-size: 0.8rem; background: rgba(11, 60, 116, 0.08); color: var(--primary); border: 1px solid rgba(11, 60, 116, 0.2); border-radius: var(--radius-sm); font-weight: 700; cursor: pointer;">
-            <i class="fas fa-shield-halved"></i> Admin Control Center
-          </button>
           <button type="button" class="btn-outline-light" id="btn-customer-logout-main" style="padding: 0.65rem 1rem; color: var(--duro-red); border-color: var(--duro-red); font-size: 0.8rem;">
             Sign Out <i class="fas fa-arrow-right-from-bracket"></i>
           </button>
@@ -1512,7 +1503,7 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="assets/js/products.js?v=2.4"></script>
-  <script src="assets/js/app.js?v=2.4"></script>
+  <script src="assets/js/products.js?v=2.5"></script>
+  <script src="assets/js/app.js?v=2.5"></script>
 </body>
 </html>

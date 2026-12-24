@@ -44,16 +44,17 @@ document.addEventListener('DOMContentLoaded', () => {
     savedOrders = savedOrders.filter(o => o && o.orderId !== "DURO-842910" && o.orderId !== "DURO-719542");
     localStorage.setItem('duro_orders', JSON.stringify(savedOrders));
 
-    // Authorized Admin Emails
+    // Authorized Admin Emails (exact match only)
     let authorizedAdmins = JSON.parse(localStorage.getItem('duro_admin_emails') || 'null');
     if (!authorizedAdmins || !Array.isArray(authorizedAdmins) || authorizedAdmins.length === 0) {
-        authorizedAdmins = ["admin@duro.com", "osman@duro.com", "admin@gmail.com"];
-        localStorage.setItem('duro_admin_emails', JSON.stringify(authorizedAdmins));
+        authorizedAdmins = ["admin@duro.com", "osman@duro.com"];
     }
+    authorizedAdmins = authorizedAdmins.filter(e => e && e.toLowerCase() !== 'admin@gmail.com');
+    localStorage.setItem('duro_admin_emails', JSON.stringify(authorizedAdmins));
 
     // Sessions (Persisted)
     let loggedAdminEmail = sessionStorage.getItem('duro_active_admin') || localStorage.getItem('duro_active_admin') || null;
-    let currentCustomer = JSON.parse(localStorage.getItem('duro_current_customer') || 'null');
+    let currentCustomer = JSON.parse(localStorage.getItem('duro_current_customer') || sessionStorage.getItem('duro_current_customer') || 'null');
 
     // App State
     let rawCart = JSON.parse(localStorage.getItem('duro_cart') || '[]');
@@ -1371,126 +1372,125 @@ document.addEventListener('DOMContentLoaded', () => {
             signinView.style.display = 'block';
         });
 
-        // Global 1-Click Admin Access Helper
-        window.openAdminDirect = function() {
-            loggedAdminEmail = 'admin@duro.com';
+        // --- Local account store (this device only until a backend is added) ---
+        // Passwords are stored as salted SHA-256 hashes, never in plain text.
+        async function hashPassword(password, salt) {
+            const data = new TextEncoder().encode(salt + ':' + password);
+            const digest = await crypto.subtle.digest('SHA-256', data);
+            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+        function loadUsers() {
+            try { return JSON.parse(localStorage.getItem('duro_users') || '[]'); } catch { return []; }
+        }
+        function saveUsers(users) {
+            localStorage.setItem('duro_users', JSON.stringify(users));
+        }
+        function isAdminEmail(email) {
+            const currentAdmins = JSON.parse(localStorage.getItem('duro_admin_emails') || '[]');
+            return currentAdmins.some(adm => adm.toLowerCase() === email);
+        }
+        function setAuthError(msg) {
+            const el = document.getElementById('auth-error-msg');
+            if (el) el.textContent = msg || '';
+            if (msg) showToast(msg, 'fa-exclamation-triangle');
+        }
+        async function unlockAdmin(email, password) {
+            // First admin sign-in on this device sets the admin password;
+            // later sign-ins must match it.
+            const stored = JSON.parse(localStorage.getItem('duro_admin_pass') || 'null');
+            if (!stored) {
+                if (password.length < 6) { setAuthError('Admin password must be at least 6 characters.'); return false; }
+                const salt = Math.random().toString(36).slice(2, 10);
+                localStorage.setItem('duro_admin_pass', JSON.stringify({ salt, hash: await hashPassword(password, salt) }));
+                showToast('Admin password set for this device. Remember it!', 'fa-lock');
+            } else if (await hashPassword(password, stored.salt) !== stored.hash) {
+                setAuthError('Wrong admin password.');
+                return false;
+            }
+            loggedAdminEmail = email;
             sessionStorage.setItem('duro_active_admin', loggedAdminEmail);
             localStorage.setItem('duro_active_admin', loggedAdminEmail);
+            setAuthError('');
             updateHeaderUserIcon();
             showAppropriateView();
-            modal?.classList.add('active');
-            renderAdminDashboard();
-        };
-
-        // Quick admin access triggers
-        document.getElementById('btn-quick-admin-login')?.addEventListener('click', () => {
-            window.openAdminDirect();
-        });
-
-        document.getElementById('btn-cust-switch-to-admin')?.addEventListener('click', () => {
-            window.openAdminDirect();
-        });
+            showToast('Welcome, Administrator! Control center unlocked.', 'fa-shield-halved');
+            return true;
+        }
+        function startCustomerSession(user, remember) {
+            currentCustomer = { name: user.name, phone: user.phone || '', email: user.email };
+            const store = remember ? localStorage : sessionStorage;
+            store.setItem('duro_current_customer', JSON.stringify(currentCustomer));
+            (remember ? sessionStorage : localStorage).removeItem('duro_current_customer');
+            setAuthError('');
+            updateHeaderUserIcon();
+            showAppropriateView();
+        }
 
         // Sign In Form Submission
-        document.getElementById('auth-signin-form')?.addEventListener('submit', (e) => {
+        document.getElementById('auth-signin-form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
             const email = (document.getElementById('signin-email')?.value || '').trim().toLowerCase();
-            const currentAdmins = JSON.parse(localStorage.getItem('duro_admin_emails') || '[]');
+            const password = document.getElementById('signin-password')?.value || '';
+            const remember = document.getElementById('signin-remember')?.checked !== false;
+            if (!email || !password) { setAuthError('Enter your email and password.'); return; }
 
-            // Check if admin: exact admin email, contains admin, or in authorized list
-            const isAdminMatch = email === 'admin' || 
-                                 email === 'admin@duro.com' || 
-                                 email === 'admin@gmail.com' || 
-                                 email.includes('admin') || 
-                                 currentAdmins.some(adm => adm.toLowerCase() === email);
+            if (isAdminEmail(email)) { await unlockAdmin(email, password); return; }
 
-            if (isAdminMatch) {
-                loggedAdminEmail = email.includes('@') ? email : 'admin@duro.com';
-                sessionStorage.setItem('duro_active_admin', loggedAdminEmail);
-                localStorage.setItem('duro_active_admin', loggedAdminEmail);
-                updateHeaderUserIcon();
-                showAppropriateView();
-                showToast(`Welcome, Administrator! Control center unlocked.`, 'fa-shield-halved');
-            } else {
-                // Regular customer login
-                currentCustomer = {
-                    name: email.split('@')[0].replace('.', ' '),
-                    email: email,
-                    phone: ''
-                };
-                localStorage.setItem('duro_current_customer', JSON.stringify(currentCustomer));
-                updateHeaderUserIcon();
-                showAppropriateView();
-                showToast(`Signed in successfully as ${currentCustomer.name}!`, 'fa-user-check');
+            const user = loadUsers().find(u => u.email === email);
+            if (!user) { setAuthError('No account found with this email. Please sign up first.'); return; }
+            if (await hashPassword(password, user.salt) !== user.passHash) {
+                setAuthError('Wrong password. Please try again.');
+                return;
             }
+            startCustomerSession(user, remember);
+            showToast(`Signed in successfully as ${user.name}!`, 'fa-user-check');
         });
 
         // Sign Up Form Submission
-        document.getElementById('auth-signup-form')?.addEventListener('submit', (e) => {
+        document.getElementById('auth-signup-form')?.addEventListener('submit', async (e) => {
             e.preventDefault();
             const name = document.getElementById('signup-name')?.value.trim();
             const phone = document.getElementById('signup-phone')?.value.trim();
             const email = (document.getElementById('signup-email')?.value || '').trim().toLowerCase();
+            const password = document.getElementById('signup-password')?.value || '';
 
-            const currentAdmins = JSON.parse(localStorage.getItem('duro_admin_emails') || '[]');
-
-            // If an authorized admin Gmail is used during registration, unlock admin
-            const isAdminMatch = email === 'admin' || 
-                                 email === 'admin@duro.com' || 
-                                 email === 'admin@gmail.com' || 
-                                 email.includes('admin') || 
-                                 currentAdmins.some(adm => adm.toLowerCase() === email);
-
-            if (isAdminMatch) {
-                loggedAdminEmail = email.includes('@') ? email : 'admin@duro.com';
-                sessionStorage.setItem('duro_active_admin', loggedAdminEmail);
-                localStorage.setItem('duro_active_admin', loggedAdminEmail);
-                updateHeaderUserIcon();
-                showAppropriateView();
-                showToast(`Admin account verified! Control center unlocked.`, 'fa-shield-halved');
-            } else {
-                currentCustomer = { name, phone, email };
-                localStorage.setItem('duro_current_customer', JSON.stringify(currentCustomer));
-                updateHeaderUserIcon();
-                showAppropriateView();
-                showToast(`Account created successfully! Welcome, ${name}.`, 'fa-circle-check');
+            const phoneDigits = (phone || '').replace(/[\s-]/g, '').replace(/^\+?880/, '0');
+            if (!/^01[3-9]\d{8}$/.test(phoneDigits)) {
+                showToast('Please enter a valid Bangladeshi mobile number (e.g. 017XXXXXXXX).', 'fa-phone');
+                document.getElementById('signup-phone')?.focus();
+                return;
             }
+            if (password.length < 6) {
+                showToast('Password must be at least 6 characters.', 'fa-lock');
+                document.getElementById('signup-password')?.focus();
+                return;
+            }
+            if (isAdminEmail(email)) { await unlockAdmin(email, password); return; }
+
+            const users = loadUsers();
+            if (users.some(u => u.email === email)) {
+                showToast('An account with this email already exists. Please sign in.', 'fa-exclamation-triangle');
+                signinView.style.display = 'block';
+                signupView.style.display = 'none';
+                return;
+            }
+            const salt = Math.random().toString(36).slice(2, 10);
+            const user = { name, phone: phoneDigits, email, salt, passHash: await hashPassword(password, salt) };
+            users.push(user);
+            saveUsers(users);
+            startCustomerSession(user, true);
+            showToast(`Account created successfully! Welcome, ${name}.`, 'fa-circle-check');
         });
 
-        // Google Sign-In Simulation
+        // Google sign-in is not connected yet — say so honestly instead of faking it
         document.getElementById('btn-google-signin')?.addEventListener('click', () => {
-            const promptEmail = prompt("Sign in with Google - Enter Gmail address:", "admin@duro.com");
-            if (promptEmail) {
-                const email = promptEmail.trim().toLowerCase();
-                const currentAdmins = JSON.parse(localStorage.getItem('duro_admin_emails') || '[]');
-                const isAdminMatch = email === 'admin' || 
-                                     email.includes('admin') || 
-                                     currentAdmins.some(adm => adm.toLowerCase() === email);
-
-                if (isAdminMatch) {
-                    loggedAdminEmail = email.includes('@') ? email : 'admin@duro.com';
-                    sessionStorage.setItem('duro_active_admin', loggedAdminEmail);
-                    localStorage.setItem('duro_active_admin', loggedAdminEmail);
-                    updateHeaderUserIcon();
-                    showAppropriateView();
-                    showToast(`Google Auth verified! Administrator control unlocked.`, 'fa-shield-halved');
-                } else {
-                    currentCustomer = {
-                        name: email.split('@')[0],
-                        email: email,
-                        phone: ''
-                    };
-                    localStorage.setItem('duro_current_customer', JSON.stringify(currentCustomer));
-                    updateHeaderUserIcon();
-                    showAppropriateView();
-                    showToast(`Signed in via Google as ${currentCustomer.name}!`, 'fa-check');
-                }
-            }
+            showToast('Google sign-in is coming soon. Please sign in with email for now.', 'fa-clock');
         });
 
         // Customer Logout
         document.getElementById('btn-customer-logout-main')?.addEventListener('click', () => {
             localStorage.removeItem('duro_current_customer');
+            sessionStorage.removeItem('duro_current_customer');
             currentCustomer = null;
             updateHeaderUserIcon();
             showAppropriateView();
@@ -1526,8 +1526,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 (currentCustomer.email && o.customerEmail && o.customerEmail.toLowerCase() === currentCustomer.email.toLowerCase())
             );
 
-            // Display matched customer orders or fallback to all orders on device
-            const ordersToDisplay = customerOrders.length > 0 ? customerOrders : allOrders;
+            // Only ever show this customer's own orders
+            const ordersToDisplay = customerOrders;
 
             document.getElementById('cust-orders-count').textContent = ordersToDisplay.length;
             const listEl = document.getElementById('cust-orders-list');
