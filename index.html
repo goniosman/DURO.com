@@ -991,7 +991,7 @@
               <input type="checkbox" id="signin-remember" checked />
               <span>Remember me</span>
             </label>
-            <a href="javascript:void(0)" class="auth-forgot-link" onclick="showToast('Password reset is not available yet. Call 01854-635031 for help.', 'fa-phone')">Forgot password?</a>
+            <a href="javascript:void(0)" class="auth-forgot-link" id="btn-forgot-password">Forgot password?</a>
           </div>
 
           <button type="submit" class="btn-auth-submit">
@@ -1503,7 +1503,10 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="assets/js/products.js?v=2.5"></script>
-  <script src="assets/js/app.js?v=2.5"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="assets/js/products.js?v=2.6"></script>
+  <script src="assets/js/config.js?v=2.6"></script>
+  <script src="assets/js/backend.js?v=2.6"></script>
+  <script src="assets/js/app.js?v=2.6"></script>
 </body>
 </html>

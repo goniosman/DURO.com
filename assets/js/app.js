@@ -1178,7 +1178,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Step 2: Payment Confirmation & Order Finalization (No Demo Fallback)
-    document.getElementById('checkout-payment-confirm-form')?.addEventListener('submit', (e) => {
+    document.getElementById('checkout-payment-confirm-form')?.addEventListener('submit', async (e) => {
         e.preventDefault();
         if (!pendingCheckout) return;
 
@@ -1211,6 +1211,20 @@ document.addEventListener('DOMContentLoaded', () => {
             trxId: trxId,
             status: "Waiting for Approval"
         };
+
+        // Save order to the backend first (when enabled). If it fails,
+        // stop here: no fake success, cart stays intact for retry.
+        if (window.DURO_BACKEND && window.DURO_BACKEND.enabled) {
+            try {
+                await window.DURO_BACKEND.submitOrder(orderRecord);
+            } catch (err) {
+                const dup = err && (err.code === '23505' || /duplicate|unique/i.test(err.message || ''));
+                showToast(dup
+                    ? 'This TrxID has already been used for an order. Please check and try again.'
+                    : 'Order could not be submitted. Please check your internet and try again.', 'fa-triangle-exclamation');
+                return;
+            }
+        }
 
         // Save order
         const existingOrders = JSON.parse(localStorage.getItem('duro_orders') || '[]');
@@ -1327,6 +1341,20 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         updateHeaderUserIcon();
 
+        if (window.DURO_BACKEND && window.DURO_BACKEND.enabled) {
+            window.DURO_BACKEND.currentUser().then(user => {
+                if (!user) return;
+                if (user.isAdmin) {
+                    loggedAdminEmail = user.email;
+                    localStorage.setItem('duro_active_admin', loggedAdminEmail);
+                } else {
+                    currentCustomer = { name: user.name, phone: user.phone, email: user.email };
+                    localStorage.setItem('duro_current_customer', JSON.stringify(currentCustomer));
+                }
+                updateHeaderUserIcon();
+            }).catch(() => {});
+        }
+
         function showAppropriateView() {
             // Hide all views first
             signinView.style.display = 'none';
@@ -1434,6 +1462,29 @@ document.addEventListener('DOMContentLoaded', () => {
             const remember = document.getElementById('signin-remember')?.checked !== false;
             if (!email || !password) { setAuthError('Enter your email and password.'); return; }
 
+            if (window.DURO_BACKEND && window.DURO_BACKEND.enabled) {
+                try {
+                    const user = await window.DURO_BACKEND.signIn({ email, password });
+                    if (user.isAdmin) {
+                        loggedAdminEmail = user.email;
+                        sessionStorage.setItem('duro_active_admin', loggedAdminEmail);
+                        localStorage.setItem('duro_active_admin', loggedAdminEmail);
+                        setAuthError('');
+                        updateHeaderUserIcon();
+                        showAppropriateView();
+                        showToast('Welcome, Administrator! Control center unlocked.', 'fa-shield-halved');
+                    } else {
+                        startCustomerSession(user, remember);
+                        showToast(`Signed in successfully as ${user.name}!`, 'fa-user-check');
+                    }
+                } catch (err) {
+                    setAuthError(/invalid login/i.test(err.message || '')
+                        ? 'Wrong email or password. If you are new, please sign up first.'
+                        : (err.message || 'Sign in failed. Please try again.'));
+                }
+                return;
+            }
+
             if (isAdminEmail(email)) { await unlockAdmin(email, password); return; }
 
             const user = loadUsers().find(u => u.email === email);
@@ -1465,6 +1516,25 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.getElementById('signup-password')?.focus();
                 return;
             }
+            if (window.DURO_BACKEND && window.DURO_BACKEND.enabled) {
+                try {
+                    const { needsEmailConfirm } = await window.DURO_BACKEND.signUp({ name, phone: phoneDigits, email, password });
+                    if (needsEmailConfirm) {
+                        showToast('Account created! Please check your email to confirm, then sign in.', 'fa-envelope');
+                        signupView.style.display = 'none';
+                        signinView.style.display = 'block';
+                    } else {
+                        startCustomerSession({ name, phone: phoneDigits, email }, true);
+                        showToast(`Account created successfully! Welcome, ${name}.`, 'fa-circle-check');
+                    }
+                } catch (err) {
+                    showToast(/already registered/i.test(err.message || '')
+                        ? 'An account with this email already exists. Please sign in.'
+                        : (err.message || 'Sign up failed. Please try again.'), 'fa-exclamation-triangle');
+                }
+                return;
+            }
+
             if (isAdminEmail(email)) { await unlockAdmin(email, password); return; }
 
             const users = loadUsers();
@@ -1482,13 +1552,35 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast(`Account created successfully! Welcome, ${name}.`, 'fa-circle-check');
         });
 
-        // Google sign-in is not connected yet — say so honestly instead of faking it
-        document.getElementById('btn-google-signin')?.addEventListener('click', () => {
-            showToast('Google sign-in is coming soon. Please sign in with email for now.', 'fa-clock');
+        // Google sign-in (real OAuth when the backend is enabled)
+        document.getElementById('btn-google-signin')?.addEventListener('click', async () => {
+            if (window.DURO_BACKEND && window.DURO_BACKEND.enabled) {
+                try { await window.DURO_BACKEND.signInWithGoogle(); }
+                catch { showToast('Google sign-in is not available yet. Please sign in with email.', 'fa-clock'); }
+            } else {
+                showToast('Google sign-in is coming soon. Please sign in with email for now.', 'fa-clock');
+            }
+        });
+
+        // Forgot password (real reset email when the backend is enabled)
+        document.getElementById('btn-forgot-password')?.addEventListener('click', async () => {
+            const email = (document.getElementById('signin-email')?.value || '').trim().toLowerCase();
+            if (!(window.DURO_BACKEND && window.DURO_BACKEND.enabled)) {
+                showToast('Password reset is not available yet. Call 01854-635031 for help.', 'fa-phone');
+                return;
+            }
+            if (!email) { setAuthError('Enter your email above, then tap Forgot password.'); return; }
+            try {
+                await window.DURO_BACKEND.resetPassword(email);
+                showToast('Password reset link sent to your email.', 'fa-paper-plane');
+            } catch (err) {
+                setAuthError(err.message || 'Could not send reset link. Please try again.');
+            }
         });
 
         // Customer Logout
-        document.getElementById('btn-customer-logout-main')?.addEventListener('click', () => {
+        document.getElementById('btn-customer-logout-main')?.addEventListener('click', async () => {
+            if (window.DURO_BACKEND && window.DURO_BACKEND.enabled) { try { await window.DURO_BACKEND.signOut(); } catch {} }
             localStorage.removeItem('duro_current_customer');
             sessionStorage.removeItem('duro_current_customer');
             currentCustomer = null;
@@ -1498,7 +1590,9 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Admin Logout
-        document.getElementById('btn-admin-logout')?.addEventListener('click', () => {
+        document.getElementById('btn-admin-logout')?.addEventListener('click', async () => {
+            if (window.DURO_BACKEND && window.DURO_BACKEND.enabled) { try { await window.DURO_BACKEND.signOut(); } catch {} }
+            backendOrders = null;
             sessionStorage.removeItem('duro_active_admin');
             localStorage.removeItem('duro_active_admin');
             loggedAdminEmail = null;
@@ -1515,16 +1609,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
 
         // Render Customer Profile & Orders
-        function renderCustomerProfile() {
+        async function renderCustomerProfile() {
             if (!currentCustomer) return;
             document.getElementById('cust-profile-name').textContent = currentCustomer.name;
             document.getElementById('cust-profile-email').textContent = `${currentCustomer.email || ''} ${currentCustomer.phone ? '• ' + currentCustomer.phone : ''}`;
 
-            const allOrders = JSON.parse(localStorage.getItem('duro_orders') || '[]');
-            const customerOrders = allOrders.filter(o => 
-                (currentCustomer.phone && o.customerPhone === currentCustomer.phone) ||
-                (currentCustomer.email && o.customerEmail && o.customerEmail.toLowerCase() === currentCustomer.email.toLowerCase())
-            );
+            let customerOrders;
+            if (window.DURO_BACKEND && window.DURO_BACKEND.enabled) {
+                try { customerOrders = await window.DURO_BACKEND.fetchMyOrders(); }
+                catch { customerOrders = []; }
+            } else {
+                const allOrders = JSON.parse(localStorage.getItem('duro_orders') || '[]');
+                customerOrders = allOrders.filter(o =>
+                    (currentCustomer.phone && o.customerPhone === currentCustomer.phone) ||
+                    (currentCustomer.email && o.customerEmail && o.customerEmail.toLowerCase() === currentCustomer.email.toLowerCase())
+                );
+            }
 
             // Only ever show this customer's own orders
             const ordersToDisplay = customerOrders;
@@ -1551,8 +1651,20 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // 11. ADMIN DASHBOARD TABS & MANAGEMENT
+    let backendOrders = null;
+    let backendOrdersLoading = false;
     function renderAdminDashboard() {
-        const ordersList = JSON.parse(localStorage.getItem('duro_orders') || '[]');
+        const backendOn = window.DURO_BACKEND && window.DURO_BACKEND.enabled;
+        if (backendOn && loggedAdminEmail && backendOrders === null && !backendOrdersLoading) {
+            backendOrdersLoading = true;
+            window.DURO_BACKEND.fetchAllOrders()
+                .then(list => { backendOrders = list; })
+                .catch(() => { backendOrders = []; })
+                .finally(() => { backendOrdersLoading = false; renderAdminDashboard(); });
+        }
+        const ordersList = (backendOn && backendOrders !== null)
+            ? backendOrders
+            : JSON.parse(localStorage.getItem('duro_orders') || '[]');
         const currentAdmins = JSON.parse(localStorage.getItem('duro_admin_emails') || '[]');
 
         // 1. Stats
@@ -1632,31 +1744,45 @@ document.addEventListener('DOMContentLoaded', () => {
                 }).join('');
 
                 ordersTableBody.querySelectorAll('.btn-approve-order').forEach(btn => {
-                    btn.addEventListener('click', () => {
+                    btn.addEventListener('click', async () => {
                         const index = parseInt(btn.dataset.idx, 10);
                         ordersList[index].status = "Confirmed";
-                        localStorage.setItem('duro_orders', JSON.stringify(ordersList));
+                        if (backendOn && ordersList[index].id) {
+                            try { await window.DURO_BACKEND.updateOrderStatus(ordersList[index].id, 'Confirmed'); }
+                            catch { showToast('Could not update order on server.', 'fa-triangle-exclamation'); }
+                        } else {
+                            localStorage.setItem('duro_orders', JSON.stringify(ordersList));
+                        }
                         renderAdminDashboard();
                         showToast(`Order ${ordersList[index].orderId} has been Approved & Confirmed!`, 'fa-circle-check');
                     });
                 });
 
                 ordersTableBody.querySelectorAll('.admin-order-status-select').forEach(sel => {
-                    sel.addEventListener('change', (e) => {
+                    sel.addEventListener('change', async (e) => {
                         const index = parseInt(e.target.dataset.idx, 10);
                         ordersList[index].status = e.target.value;
-                        localStorage.setItem('duro_orders', JSON.stringify(ordersList));
+                        if (backendOn && ordersList[index].id) {
+                            try { await window.DURO_BACKEND.updateOrderStatus(ordersList[index].id, e.target.value); }
+                            catch { showToast('Could not update order on server.', 'fa-triangle-exclamation'); }
+                        } else {
+                            localStorage.setItem('duro_orders', JSON.stringify(ordersList));
+                        }
                         renderAdminDashboard();
                         showToast(`Order status updated to: ${e.target.value}`, 'fa-check');
                     });
                 });
 
                 ordersTableBody.querySelectorAll('.btn-delete-order').forEach(btn => {
-                    btn.addEventListener('click', () => {
+                    btn.addEventListener('click', async () => {
                         const index = parseInt(btn.dataset.idx, 10);
                         if (confirm(`Are you sure you want to delete this order?`)) {
+                            if (backendOn && ordersList[index].id) {
+                                try { await window.DURO_BACKEND.deleteOrder(ordersList[index].id); }
+                                catch { showToast('Could not delete order on server.', 'fa-triangle-exclamation'); return; }
+                            }
                             ordersList.splice(index, 1);
-                            localStorage.setItem('duro_orders', JSON.stringify(ordersList));
+                            if (!backendOn) localStorage.setItem('duro_orders', JSON.stringify(ordersList));
                             renderAdminDashboard();
                             showToast('Order removed.', 'fa-trash');
                         }
