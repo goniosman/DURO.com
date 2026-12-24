@@ -5,7 +5,7 @@ window.DURO_DATA = {
         tagline: "ENGINEERED FOR SUPREME COMFORT",
         established: 2026,
         phone: "01854-635031",
-        email: "support@duro.com.bd",
+        email: "",
         address: "Mirpur, Dhaka",
         deliveryFeeInsideDhaka: 80,
         deliveryFeeOutsideDhaka: 150,
