@@ -21,7 +21,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const savedBanners = JSON.parse(localStorage.getItem('duro_custom_banners') || 'null');
     if (savedBanners && Array.isArray(savedBanners)) {
-        window.DURO_DATA.banners = savedBanners;
+        // The Verona Milano hero banner (hero3) was removed from the site;
+        // drop it from any previously saved custom banner list too.
+        const activeBanners = savedBanners.filter(b => b && b.id !== 'hero3' && b.title !== 'VERONA MILANO ITALIAN SUEDE & LEATHER');
+        if (activeBanners.length > 0) {
+            window.DURO_DATA.banners = activeBanners;
+            localStorage.setItem('duro_custom_banners', JSON.stringify(activeBanners));
+        } else {
+            localStorage.removeItem('duro_custom_banners');
+        }
     }
 
     // Orders collection (Authentic customer orders only, no fake demo orders)

@@ -91,16 +91,6 @@ window.DURO_DATA = {
     "ctaPrimary": "Shop Sneakers",
     "ctaSecondary": "Learn More",
     "filter": "sneakers"
-  },
-  {
-    "id": "hero3",
-    "badge": "HANDCRAFTED LUXURY",
-    "title": "VERONA MILANO ITALIAN SUEDE & LEATHER",
-    "subtitle": "Exquisite bespoke silhouettes with cushioned crepe soles. The definitive statement of modern Old-Money elegance.",
-    "image": "assets/images/banners/banner_dhoni_collection.jpg",
-    "ctaPrimary": "Shop Chelsea Boots",
-    "ctaSecondary": "View Lookbook",
-    "filter": "boots"
   }
 ],
     products: [
