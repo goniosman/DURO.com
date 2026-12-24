@@ -55,6 +55,14 @@ window.DURO_DATA = {
     "icon": "fa-sun",
     "image": "assets/images/products/duro_p04_img1.png",
     "tagline": "Ergonomic dual-density cushioning"
+  },
+  {
+    "id": "formal",
+    "name": "Formal Shoes",
+    "count": 1,
+    "icon": "fa-briefcase",
+    "image": "assets/images/products/duro_p16_img1.png",
+    "tagline": "Classic brogues for work and occasions"
   }
 ],
     accessories: [
@@ -73,24 +81,40 @@ window.DURO_DATA = {
 ],
     banners: [
   {
-    "id": "hero1",
+    "id": "duro-hero-sneakers",
     "badge": "NEW DROP 2026",
-    "title": "SUPREME PERFORMANCE & RUNNING",
-    "subtitle": "Engineered with Hyper-Bounce™ Air Cushion soles and breathable 3D Flyknit mesh for all-day velocity.",
-    "image": "assets/images/banners/banner_everest.jpg",
-    "ctaPrimary": "Shop Collection",
+    "title": "STEP INTO EVERY DAY LIKE YOU OWN IT",
+    "subtitle": "DURO Rivo sneakers with cushioned soles and breathable uppers — built for Dhaka streets, all day long.",
+    "image": "assets/images/products/duro_p02_img1.png",
+    "theme": "navy",
+    "priceLabel": "Rivo Sneakers · ৳1,550",
+    "ctaPrimary": "Shop Sneakers",
     "ctaSecondary": "Explore Tech",
     "filter": "sneakers"
   },
   {
-    "id": "hero2",
-    "badge": "SIGNATURE COLLECTION",
-    "title": "THE CHAMPIONS SERIES : WORN BY ICONS",
-    "subtitle": "Tested on turf, perfected for the street. Premium lightweight build with carbon-grip traction technology.",
-    "image": "assets/images/banners/banner_dhoni_campaign.png",
-    "ctaPrimary": "Shop Sneakers",
-    "ctaSecondary": "Learn More",
-    "filter": "sneakers"
+    "id": "duro-hero-boots",
+    "badge": "PREMIUM LEATHER COLLECTION",
+    "title": "CHELSEA BOOTS THAT MEAN BUSINESS",
+    "subtitle": "Full-grain leather, rugged grip sole and a silhouette that pairs with everything you own.",
+    "image": "assets/images/products/duro_p01_img1.png",
+    "theme": "bronze",
+    "priceLabel": "Chelsea Boot Prime Black · ৳3,200",
+    "ctaPrimary": "Shop Chelsea Boots",
+    "ctaSecondary": "Explore Tech",
+    "filter": "boots"
+  },
+  {
+    "id": "duro-hero-sale",
+    "badge": "FLASH SALE",
+    "title": "UP TO 34% OFF SIGNATURE STYLES",
+    "subtitle": "Limited-time prices on selected DURO sneakers, boots and sandals. Cash on delivery nationwide.",
+    "image": "assets/images/products/duro_p12_img1.webp",
+    "theme": "ember",
+    "priceLabel": "Aero Black · ৳1,550 (was ৳2,350)",
+    "ctaPrimary": "Shop The Sale",
+    "ctaSecondary": "Explore Tech",
+    "filter": "all"
   }
 ],
     products: [
@@ -171,7 +195,7 @@ window.DURO_DATA = {
     ],
     "rating": 4.6,
     "reviews": 68,
-    "badge": "SALE 25% OFF",
+    "badge": "SALE",
     "sizes": [
       "38",
       "40",
@@ -711,7 +735,7 @@ window.DURO_DATA = {
     ],
     "rating": 4.5,
     "reviews": 65,
-    "badge": "SALE 25% OFF",
+    "badge": "SALE",
     "sizes": [
       "38",
       "40",
@@ -891,7 +915,7 @@ window.DURO_DATA = {
     ],
     "rating": 4.8,
     "reviews": 134,
-    "badge": "SALE 25% OFF",
+    "badge": "SALE",
     "sizes": [
       "38",
       "40",
@@ -1027,8 +1051,7 @@ window.DURO_DATA = {
       "Grey"
     ],
     "category": "formal",
-    "description": "Next-generation athletic lifestyle sneaker engineered with hyper-bounce air cushion sole and breathable flyknit weave. Delivers cloud-like responsiveness whether you're running, training, or on the streets.",
-    "features": [
+    "description": "Classic brogue formal shoe in rich chocolate tones with detailed perforation, cushioned insole and durable grip outsole — made for office and occasions.",    "features": [
       "Hyper-Bounce™ Air Cushion Sole",
       "Ultra-breathable 3D knit mesh",
       "Padded ankle collar for zero friction",

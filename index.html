@@ -6,12 +6,18 @@
   <title>DURO® Footwear | Premium Sneakers, Chelsea Boots & Loafers</title>
   <meta name="description" content="DURO Footwear Bangladesh - Engineered for supreme comfort and architectural style. Performance sneakers, Italian handcrafted chelsea boots, old-money loafers, and sandals with nationwide home delivery." />
   <link rel="icon" type="image/jpeg" href="assets/images/logo/duro_logo_blue.jpg" />
+  <meta name="theme-color" content="#0b3c74" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DURO® Footwear | Premium Sneakers, Chelsea Boots & Loafers" />
+  <meta property="og:description" content="DURO Footwear Bangladesh — premium sneakers, Chelsea boots, loafers and sandals with nationwide home delivery and cash on delivery." />
+  <meta property="og:image" content="https://goniosman.github.io/DURO.com/assets/images/products/duro_p02_img1.png" />
+  <meta property="og:url" content="https://goniosman.github.io/DURO.com/" />
 
   <!-- Font Awesome 6 Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="assets/css/style.css?v=2.1" />
+  <link rel="stylesheet" href="assets/css/style.css?v=2.2" />
 </head>
 <body>
 
@@ -60,6 +66,10 @@
                   </li>
                   <li class="dropdown-link-item" onclick="window.filterNavCat('sandals')">
                     <span>Sliders & Comfort</span>
+                    <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
+                  </li>
+                  <li class="dropdown-link-item" onclick="window.filterNavCat('formal')">
+                    <span>Formal Shoes</span>
                     <i class="fas fa-chevron-right" style="font-size: 0.7rem; opacity: 0.5;"></i>
                   </li>
                 </ul>
@@ -142,6 +152,9 @@
       </a>
       <a href="#shop-section" onclick="window.closeMobileNav(); window.filterNavCat('sandals')">
         <span><i class="fas fa-sun" style="margin-right: 8px;"></i> Sliders & Comfort</span>
+      </a>
+      <a href="#shop-section" onclick="window.closeMobileNav(); window.filterNavCat('formal')">
+        <span><i class="fas fa-briefcase" style="margin-right: 8px;"></i> Formal Shoes</span>
       </a>
       <a href="#promo-section" onclick="window.closeMobileNav()">
         <span><i class="fas fa-fire" style="margin-right: 8px; color: var(--duro-red);"></i> Flash Sale Drops</span>
@@ -237,7 +250,7 @@
         <div class="section-header">
           <span class="section-subtitle">2026 SIGNATURE COLLECTION</span>
           <h2 class="section-title">Trending Styles & New Releases</h2>
-          <p class="section-desc">Hover over any pair to view alternate perspective angles. Select your size to order with cash on delivery.</p>
+          <p class="section-desc">Tap any pair to see more angles and details. Select your size to order with cash on delivery.</p>
         </div>
 
         <!-- Toolbar & Filter Tabs -->
@@ -272,7 +285,7 @@
       <div class="container">
         <div class="tech-grid">
           <div class="tech-visual-wrap">
-            <img class="tech-visual-img" src="assets/images/banners/banner_price_drop.jpg" alt="DURO Footwear Architecture & Technology" />
+            <img class="tech-visual-img" src="assets/images/products/duro_p02_img2.png" alt="DURO Rivo Sneaker — cushioning and breathable upper" loading="lazy" />
             
             <!-- Hotspot Pins -->
             <div class="hotspot-pin" data-pos="1">
@@ -333,11 +346,11 @@
       <div class="container">
         <div class="promo-split-grid">
           <!-- Left Banner: Everest Series -->
-          <div class="promo-banner" style="background-image: url('assets/images/banners/banner_everest.jpg');">
+          <div class="promo-banner" style="background-image: url('assets/images/products/duro_p13_img2.png');">
             <div class="promo-content">
-              <span class="promo-tag">ASIAN EVEREST PRO SERIES</span>
-              <h3 class="promo-title">Conquer Every Terrain</h3>
-              <p class="promo-desc">Multi-surface grip designed for hiking, high-intensity cross-training, and urban speed.</p>
+              <span class="promo-tag">DURO SNEAKER SERIES</span>
+              <h3 class="promo-title">Made For Every Street</h3>
+              <p class="promo-desc">Cushioned comfort and everyday grip, designed for Bangladeshi roads and all-day wear.</p>
               <button class="btn-primary" onclick="window.filterNavCat('sneakers')">
                 Shop Collection <i class="fas fa-arrow-right"></i>
               </button>
@@ -348,7 +361,7 @@
           <div class="promo-banner" style="background-image: url('assets/images/banners/banner_clearance.jpg');">
             <div class="promo-content">
               <span class="promo-tag" style="color: var(--duro-red-light);"><i class="fas fa-fire"></i> LIMITED TIME FLASH SALE</span>
-              <h3 class="promo-title">Up to 35% Off Select Drops</h3>
+              <h3 class="promo-title">Up to 34% Off Select Drops</h3>
               <p class="promo-desc">Exclusive price reductions across our premium runners, chelsea boots, and slides.</p>
               
               <!-- Live Countdown -->
@@ -369,7 +382,7 @@
                 </div>
               </div>
 
-              <button class="btn-primary" style="background: var(--duro-red);" onclick="document.getElementById('shop-section')?.scrollIntoView({behavior: 'smooth'})">
+              <button class="btn-primary" style="background: var(--duro-red);" onclick="window.filterNavCat('all')">
                 Claim Deal Now <i class="fas fa-arrow-right"></i>
               </button>
             </div>
@@ -479,9 +492,9 @@
             DURO is a premier footwear label dedicated to architectural silhouettes, unmatched ergonomic cushioning, and uncompromising craftsmanship.
           </p>
           <div class="footer-socials">
-            <a href="#" class="social-link" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" class="social-link" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="javascript:void(0)" class="social-link" aria-label="Facebook" onclick="showToast('DURO Facebook page coming soon!', 'fa-clock')"><i class="fab fa-facebook-f"></i></a>
+            <a href="javascript:void(0)" class="social-link" aria-label="Instagram" onclick="showToast('DURO Instagram page coming soon!', 'fa-clock')"><i class="fab fa-instagram"></i></a>
+            <a href="javascript:void(0)" class="social-link" aria-label="YouTube" onclick="showToast('DURO YouTube page coming soon!', 'fa-clock')"><i class="fab fa-youtube"></i></a>
           </div>
         </div>
 
@@ -493,6 +506,7 @@
             <li><a href="#shop-section" onclick="window.filterNavCat('boots')">Chelsea Boots</a></li>
             <li><a href="#shop-section" onclick="window.filterNavCat('loafers')">Old Money Loafers</a></li>
             <li><a href="#shop-section" onclick="window.filterNavCat('sandals')">Sliders & Comfort</a></li>
+            <li><a href="#shop-section" onclick="window.filterNavCat('formal')">Formal Shoes</a></li>
             <li><a href="#promo-section">Flash Deals & Sale</a></li>
           </ul>
         </div>
@@ -503,10 +517,9 @@
           <ul class="footer-links">
             <li><a href="javascript:void(0)" onclick="document.getElementById('size-guide-modal')?.classList.add('active')">Universal Size Guide</a></li>
             <li><a href="javascript:void(0)" onclick="document.getElementById('open-auth-btn').click();">Track My Orders</a></li>
-            <li><a href="javascript:void(0)" onclick="window.openAdminDirect()">Admin Control Center</a></li>
-            <li><a href="#">3-Day Size Exchange Policy</a></li>
-            <li><a href="#">Delivery Rates & Zones</a></li>
-            <li><a href="#">Authenticity Guarantee</a></li>
+            <li><a href="javascript:void(0)" onclick="showToast('Size exchange within 3 days of delivery — keep the shoe unused with its box.', 'fa-rotate-left')">3-Day Size Exchange Policy</a></li>
+            <li><a href="javascript:void(0)" onclick="showToast('Delivery: Inside Dhaka ৳80 (24-48h), Outside Dhaka ৳150 (48-72h).', 'fa-truck-fast')">Delivery Rates & Zones</a></li>
+            <li><a href="javascript:void(0)" onclick="showToast('Every pair is quality-checked before dispatch. Cash on delivery available.', 'fa-award')">Authenticity Guarantee</a></li>
           </ul>
         </div>
 
@@ -572,7 +585,7 @@
     <!-- Cart Drawer Footer -->
     <div class="drawer-footer">
       <div class="coupon-box">
-        <input type="text" class="coupon-input" id="coupon-input" placeholder="Promo Code (DURO10)" />
+        <input type="text" class="coupon-input" id="coupon-input" placeholder="Promo Code" />
         <button class="coupon-btn" id="apply-coupon-btn">Apply</button>
       </div>
       <div id="coupon-msg" style="font-size: 0.78rem; margin-bottom: 0.5rem;"></div>
@@ -590,7 +603,7 @@
         <span id="cart-shipping-text" style="color: var(--primary); font-weight: 700; font-size: 0.8rem;">Dhaka ৳80 | Outside ৳150</span>
       </div>
       <div class="cart-summary-row total-row">
-        <span>Total Payable</span>
+        <span>Total (before delivery)</span>
         <span id="cart-total" style="color: var(--primary); font-size: 1.3rem;">৳0</span>
       </div>
 
@@ -1331,7 +1344,7 @@
               <div class="admin-form-grid">
                 <div class="form-group" style="grid-column: span 2;">
                   <label class="form-label">Campaign Headline *</label>
-                  <input type="text" class="form-input" id="adm-fs-title" required placeholder="e.g. LIMITED TIME FLASH SALE : Up to 35% Off" />
+                  <input type="text" class="form-input" id="adm-fs-title" required placeholder="e.g. LIMITED TIME FLASH SALE : Up to 34% Off" />
                 </div>
                 <div class="form-group" style="grid-column: span 2;">
                   <label class="form-label">Sub-headline / Offer Terms</label>
@@ -1343,7 +1356,7 @@
                 </div>
                 <div class="form-group">
                   <label class="form-label">Discount Badge Text</label>
-                  <input type="text" class="form-input" id="adm-fs-badge" value="UP TO 35% OFF" />
+                  <input type="text" class="form-input" id="adm-fs-badge" value="UP TO 34% OFF" />
                 </div>
                 <div class="form-group" style="grid-column: span 2;">
                   <label class="form-label">Featured Flash Sale Product</label>
@@ -1499,7 +1512,7 @@
   <div class="toast-container" id="toast-container" aria-live="polite"></div>
 
   <!-- Scripts -->
-  <script src="assets/js/products.js?v=2.1"></script>
-  <script src="assets/js/app.js?v=2.1"></script>
+  <script src="assets/js/products.js?v=2.2"></script>
+  <script src="assets/js/app.js?v=2.2"></script>
 </body>
 </html>

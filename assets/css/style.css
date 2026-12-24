@@ -537,13 +537,77 @@ body.dark-mode .dropdown-badge-soon {
   margin-left: max(1.5rem, 4vw);
   color: #fff;
   padding: 1.35rem 1.65rem;
-  background: rgba(10, 15, 29, 0.25);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  /* Extra-transparent glass so the banner artwork shows through */
+  background: rgba(10, 15, 29, 0.08);
+  backdrop-filter: blur(6px) saturate(125%);
+  -webkit-backdrop-filter: blur(6px) saturate(125%);
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
   transition: var(--transition);
+}
+
+/* New DURO themed hero banners (gradient + own product photo) */
+.hero-slide--themed {
+  overflow: hidden;
+}
+
+.hero-slide--themed::before {
+  display: block;
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 82% 18%, rgba(255, 255, 255, 0.20), transparent 34%),
+    radial-gradient(circle at 68% 88%, rgba(255, 255, 255, 0.12), transparent 30%),
+    radial-gradient(circle at 12% 90%, rgba(0, 0, 0, 0.22), transparent 42%);
+  pointer-events: none;
+}
+
+.hero-slide--navy {
+  background: linear-gradient(115deg, #06182e 0%, #0b3c74 55%, #1463b8 100%);
+}
+
+.hero-slide--bronze {
+  background: linear-gradient(115deg, #1c1207 0%, #4a2c14 55%, #8a5a24 100%);
+}
+
+.hero-slide--ember {
+  background: linear-gradient(115deg, #2b0d05 0%, #7c1d0e 55%, #c2410c 100%);
+}
+
+.hero-product-wrap {
+  position: absolute;
+  z-index: 1;
+  right: max(2rem, 6vw);
+  top: 50%;
+  transform: translateY(-50%) rotate(-2deg);
+  width: min(40vw, 500px);
+}
+
+.hero-product-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 28px 60px rgba(0, 0, 0, 0.38);
+}
+
+.hero-price-chip {
+  position: absolute;
+  left: 1rem;
+  bottom: 1rem;
+  background: rgba(7, 18, 36, 0.82);
+  color: #fff;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .hero-pill {
@@ -572,6 +636,7 @@ body.dark-mode .dropdown-badge-soon {
   margin-bottom: 1rem;
   text-transform: uppercase;
   word-break: break-word;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
 }
 
 .hero-title span {
@@ -581,10 +646,11 @@ body.dark-mode .dropdown-badge-soon {
 
 .hero-desc {
   font-size: clamp(0.85rem, 1.5vw, 0.98rem);
-  color: rgba(255, 255, 255, 0.92);
+  color: rgba(255, 255, 255, 0.95);
   line-height: 1.6;
   margin-bottom: 1.75rem;
   max-width: 100%;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
 }
 
 .hero-actions {
@@ -2928,12 +2994,23 @@ body.dark-mode .save-percent {
     max-width: 185px !important;
     margin-left: 0 !important;
     padding: 0.5rem 0.65rem !important;
-    background: rgba(10, 15, 29, 0.22) !important;
-    backdrop-filter: blur(5px) !important;
-    -webkit-backdrop-filter: blur(5px) !important;
-    border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    background: rgba(10, 15, 29, 0.08) !important;
+    backdrop-filter: blur(3px) !important;
+    -webkit-backdrop-filter: blur(3px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.28) !important;
     border-radius: 8px !important;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18) !important;
+  }
+  .hero-product-wrap {
+    width: 54vw;
+    right: -8vw;
+    top: 40%;
+  }
+  .hero-price-chip {
+    font-size: 0.62rem;
+    padding: 0.25rem 0.55rem;
+    left: 0.5rem;
+    bottom: 0.5rem;
   }
   .hero-pill {
     display: none !important;

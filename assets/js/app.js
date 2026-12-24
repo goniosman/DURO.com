@@ -21,9 +21,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
     const savedBanners = JSON.parse(localStorage.getItem('duro_custom_banners') || 'null');
     if (savedBanners && Array.isArray(savedBanners)) {
-        // The Verona Milano hero banner (hero3) was removed from the site;
-        // drop it from any previously saved custom banner list too.
-        const activeBanners = savedBanners.filter(b => b && b.id !== 'hero3' && b.title !== 'VERONA MILANO ITALIAN SUEDE & LEATHER');
+        // The old hero banners (hero1/hero2/hero3, other-brand campaign
+        // artwork) were replaced with DURO banners; drop them from any
+        // previously saved custom banner list too so they cannot return.
+        const removedBannerIds = ['hero1', 'hero2', 'hero3'];
+        const removedBannerTitles = [
+            'SUPREME PERFORMANCE & RUNNING',
+            'THE CHAMPIONS SERIES : WORN BY ICONS',
+            'VERONA MILANO ITALIAN SUEDE & LEATHER'
+        ];
+        const activeBanners = savedBanners.filter(b => b && !removedBannerIds.includes(b.id) && !removedBannerTitles.includes(b.title));
         if (activeBanners.length > 0) {
             window.DURO_DATA.banners = activeBanners;
             localStorage.setItem('duro_custom_banners', JSON.stringify(activeBanners));
@@ -166,7 +173,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!track || !banners || banners.length === 0) return;
 
         track.innerHTML = banners.map(b => `
-            <div class="hero-slide" style="background-image: url('${b.image}')">
+            <div class="hero-slide ${b.theme ? `hero-slide--themed hero-slide--${b.theme}` : ''}" ${b.theme ? '' : `style="background-image: url('${b.image}')"`}>
                 <div class="container">
                     <div class="hero-content">
                         <span class="hero-pill"><i class="fas fa-bolt"></i> ${b.badge || 'NEW DROP 2026'}</span>
@@ -182,6 +189,11 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     </div>
                 </div>
+                ${b.theme ? `
+                <div class="hero-product-wrap">
+                    <img class="hero-product-img" src="${b.image}" alt="${b.title}" />
+                    ${b.priceLabel ? `<span class="hero-price-chip">${b.priceLabel}</span>` : ''}
+                </div>` : ''}
             </div>
         `).join('');
 
@@ -391,7 +403,7 @@ document.addEventListener('DOMContentLoaded', () => {
                                 <span class="rating-count">(${pCount})</span>
                             ` : `
                                 <span class="stars" style="color: #cbd5e1;"><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i><i class="far fa-star"></i></span>
-                                <span class="rating-count" style="color: var(--text-muted); font-size: 0.72rem;">(0)</span>
+                                <span class="rating-count" style="color: var(--text-muted); font-size: 0.72rem;">No reviews yet</span>
                             `}
                         </div>
                         <div class="product-price-row">
@@ -502,9 +514,9 @@ document.addEventListener('DOMContentLoaded', () => {
                             <i class="fas fa-list-check" style="margin-right: 4px;"></i> Product Specifications & Craft
                         </div>
                         <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; font-size: 0.78rem; color: var(--text-muted);">
-                            <div><strong>Upper:</strong> ${product.category === 'boots' ? 'Handcrafted Italian Suede' : (product.category === 'loafers' ? 'Full-Grain Calfskin' : 'Breathable 3D Flyknit Mesh')}</div>
+                            <div><strong>Upper:</strong> ${product.category === 'boots' ? 'Premium Leather / Suede' : (product.category === 'loafers' ? 'Full-Grain Calfskin' : (product.category === 'sandals' ? 'Soft-Touch Comfort Straps' : (product.category === 'formal' ? 'Polished Leather' : 'Breathable Knit Mesh')))}</div>
                             <div><strong>Insole:</strong> Ergonomic Dual-Density Arch Foam</div>
-                            <div><strong>Sole:</strong> Anti-Skid Grip Crepe / Hyper-Bounce™</div>
+                            <div><strong>Sole:</strong> ${product.category === 'sandals' ? 'Dual-Density Comfort Footbed' : (product.category === 'sneakers' ? 'Cushioned Grip Outsole' : 'Anti-Skid Grip Outsole')}</div>
                             <div><strong>Sizes Available:</strong> 38 to 45 (EU Standard)</div>
                         </div>
                     </div>
@@ -1080,7 +1092,14 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('checkout-shipping-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         const customerName = document.getElementById('chk-name')?.value.trim() || 'Customer';
-        const customerPhone = document.getElementById('chk-phone')?.value.trim() || '017XXXXXXXX';
+        const customerPhone = document.getElementById('chk-phone')?.value.trim() || '';
+        // Bangladeshi mobile: 01XXXXXXXXX (optionally +880 / 880 prefixed)
+        const phoneDigits = customerPhone.replace(/[\s-]/g, '').replace(/^\+?880/, '0');
+        if (!/^01[3-9]\d{8}$/.test(phoneDigits)) {
+            showToast('Please enter a valid Bangladeshi mobile number (e.g. 017XXXXXXXX).', 'fa-phone');
+            document.getElementById('chk-phone')?.focus();
+            return;
+        }
         const customerEmail = document.getElementById('chk-email')?.value.trim() || '';
         const address = document.getElementById('chk-address')?.value.trim() || '';
         const paymentMethod = document.querySelector('input[name="payment-method"]:checked')?.value || 'Cash on Delivery';
