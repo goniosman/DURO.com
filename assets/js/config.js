@@ -12,6 +12,6 @@
  * (accounts/orders stay in the visitor's browser).
  */
 window.DURO_CONFIG = {
-    supabaseUrl: "",
-    supabaseAnonKey: ""
+    supabaseUrl: "https://otgnmdfyqpmybxnysklo.supabase.co",
+    supabaseAnonKey: "sb_publishable_XygkZvWT-5vQM1IIkikBWA_NWzzNzo2"
 };

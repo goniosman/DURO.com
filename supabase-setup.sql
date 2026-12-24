@@ -69,6 +69,12 @@ create trigger on_auth_user_created
     after insert on auth.users
     for each row execute function public.handle_new_user();
 
+-- API access grants (row-level security below still controls
+-- exactly which rows each role can touch)
+grant usage on schema public to anon, authenticated;
+grant select, insert, update, delete on public.profiles to anon, authenticated;
+grant select, insert, update, delete on public.orders to anon, authenticated;
+
 -- Row-level security
 alter table public.profiles enable row level security;
 alter table public.orders enable row level security;
