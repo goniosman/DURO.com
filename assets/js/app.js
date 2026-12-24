@@ -259,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
         grid.innerHTML = cats.map(c => `
             <div class="category-card" style="background-image: url('${c.image || 'assets/images/categories/cat_bestsellers.jpg'}')" data-cat="${c.id}">
                 <div class="category-content">
-                    <span class="category-pill">${c.count} Models Available</span>
+                    <span class="category-pill">${c.count} Model${c.count === 1 ? '' : 's'} Available</span>
                     <h3 class="category-name">${c.name}</h3>
                     <div class="category-meta">
                         <span>${c.tagline || 'Explore Collection'}</span>
@@ -354,7 +354,7 @@ document.addEventListener('DOMContentLoaded', () => {
             prods.reverse();
         }
 
-        if (countBadge) countBadge.textContent = `Showing ${prods.length} styles`;
+        if (countBadge) countBadge.textContent = `Showing ${prods.length} style${prods.length === 1 ? '' : 's'}`;
 
         if (prods.length === 0) {
             grid.innerHTML = `

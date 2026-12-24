@@ -1036,8 +1036,7 @@ window.DURO_DATA = {
     ],
     "rating": 4.5,
     "reviews": 180,
-    "badge": "HYPER-BOUNCE",
-    "sizes": [
+    "badge": "FORMAL",    "sizes": [
       "38",
       "40",
       "41",
