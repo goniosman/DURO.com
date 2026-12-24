@@ -1149,6 +1149,10 @@ document.addEventListener('DOMContentLoaded', () => {
         if (dueEl) dueEl.textContent = formatMoney(dueOnDelivery);
         const noteEl = document.getElementById('pay-advance-note');
         if (noteEl) noteEl.textContent = isCOD ? 'Advance Delivery Charge (Required for COD)' : '100% Full Payment via bKash/Nagad';
+        const policyEl = document.getElementById('pay-policy-text');
+        if (policyEl) policyEl.textContent = isCOD
+            ? 'As per DURO policy, please pay the delivery charge in advance to confirm your order. The remaining product price will be paid upon doorstep delivery.'
+            : 'You chose full payment via bKash/Nagad. Please send the full amount below to confirm your order. Nothing will be due on delivery.';
 
         // Pre-fill sender number
         const senderInput = document.getElementById('pay-sender-number');
