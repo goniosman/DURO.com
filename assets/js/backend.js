@@ -144,6 +144,22 @@
         async deleteOrder(id) {
             const { error } = await client.from('orders').delete().eq('id', id);
             if (error) throw error;
+        },
+
+        // Published store content (products / banners / flash sale).
+        // Everyone can read; only admins can write (RLS).
+        async fetchStoreContent() {
+            const { data, error } = await client.from('store_content').select('key, data');
+            if (error) throw error;
+            const out = {};
+            (data || []).forEach(row => { out[row.key] = row.data; });
+            return out;
+        },
+
+        async saveStoreContent(key, data) {
+            const { error } = await client.from('store_content')
+                .upsert({ key, data, updated_at: new Date().toISOString() }, { onConflict: 'key' });
+            if (error) throw error;
         }
     };
 })();

@@ -1477,6 +1477,7 @@ document.addEventListener('DOMContentLoaded', () => {
                         updateHeaderUserIcon();
                         showAppropriateView();
                         showToast('Welcome, Administrator! Control center unlocked.', 'fa-shield-halved');
+                        loadPublishedContent();
                     } else {
                         startCustomerSession(user, remember);
                         showToast(`Signed in successfully as ${user.name}!`, 'fa-user-check');
@@ -1650,6 +1651,21 @@ document.addEventListener('DOMContentLoaded', () => {
                         </div>
                     `).join('');
                 }
+            }
+        }
+    }
+
+    // Publish store content to the backend (admin edits reach every
+    // visitor). localStorage stays as an offline cache/fallback.
+    async function persistStoreContent(key, data) {
+        const cacheKey = { products: 'duro_custom_products', banners: 'duro_custom_banners', flash_sale: 'duro_flash_sale_config' }[key];
+        if (cacheKey) localStorage.setItem(cacheKey, JSON.stringify(data));
+        if (window.DURO_BACKEND && window.DURO_BACKEND.enabled) {
+            try {
+                await window.DURO_BACKEND.saveStoreContent(key, data);
+                showToast('Published! Customers will see this change.', 'fa-cloud-arrow-up');
+            } catch (err) {
+                showToast('Saved on this device only — publishing failed. Are you signed in as admin?', 'fa-triangle-exclamation');
             }
         }
     }
@@ -1863,7 +1879,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     const prod = window.DURO_DATA.products[index];
                     if (confirm(`Delete '${prod.title}' from store catalog?`)) {
                         window.DURO_DATA.products.splice(index, 1);
-                        localStorage.setItem('duro_custom_products', JSON.stringify(window.DURO_DATA.products));
+                        persistStoreContent('products', window.DURO_DATA.products);
                         renderProducts();
                         renderAdminDashboard();
                         showToast(`'${prod.title}' deleted from catalog.`, 'fa-trash');
@@ -1902,7 +1918,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 btn.addEventListener('click', () => {
                     const index = parseInt(btn.dataset.idx, 10);
                     window.DURO_DATA.banners.splice(index, 1);
-                    localStorage.setItem('duro_custom_banners', JSON.stringify(window.DURO_DATA.banners));
+                    persistStoreContent('banners', window.DURO_DATA.banners);
                     initHeroSlider();
                     renderAdminDashboard();
                     showToast('Banner deleted.', 'fa-trash');
@@ -2017,13 +2033,26 @@ document.addEventListener('DOMContentLoaded', () => {
             const targetId = input.dataset.target;
             const reader = new FileReader();
             reader.onload = (re) => {
-                const dataUrl = re.target.result;
+                const img = new Image();
+                img.onload = () => {
+                    const maxSide = 1000;
+                    const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+                    const canvas = document.createElement('canvas');
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    setImageSlot(canvas.toDataURL('image/jpeg', 0.82));
+                };
+                img.onerror = () => setImageSlot(re.target.result);
+                img.src = re.target.result;
+                function setImageSlot(dataUrl) {
                 const targetInput = document.getElementById(targetId);
                 if (targetInput) targetInput.value = dataUrl;
                 const slotNum = targetId.replace('adm-p-img', '');
                 const previewEl = document.getElementById(`preview-img${slotNum}`);
                 if (previewEl) {
                     previewEl.innerHTML = `<img src="${dataUrl}" style="width: 100%; height: 100%; object-fit: cover;" />`;
+                }
                 }
             };
             reader.readAsDataURL(file);
@@ -2091,7 +2120,7 @@ document.addEventListener('DOMContentLoaded', () => {
             showToast(`'${title}' added to store catalog!`, 'fa-check');
         }
 
-        localStorage.setItem('duro_custom_products', JSON.stringify(window.DURO_DATA.products));
+        persistStoreContent('products', window.DURO_DATA.products);
         resetProductAdminForm();
         renderProducts();
         renderAdminDashboard();
@@ -2115,7 +2144,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (promoBadge && fsBadge) promoBadge.textContent = fsBadge;
 
         const flashConfig = { title: fsTitle, subtitle: fsSubtitle, hours: fsHours, badge: fsBadge, productId: fsProdId };
-        localStorage.setItem('duro_flash_sale_config', JSON.stringify(flashConfig));
+        persistStoreContent('flash_sale', flashConfig);
         showToast('Flash Sale Campaign updated successfully!', 'fa-bolt');
     });
 
@@ -2139,7 +2168,7 @@ document.addEventListener('DOMContentLoaded', () => {
         };
 
         window.DURO_DATA.banners.push(newBanner);
-        localStorage.setItem('duro_custom_banners', JSON.stringify(window.DURO_DATA.banners));
+        persistStoreContent('banners', window.DURO_DATA.banners);
 
         initHeroSlider();
         renderAdminDashboard();
@@ -2385,6 +2414,51 @@ document.addEventListener('DOMContentLoaded', () => {
         showToast('Thank you! Your review has been submitted and published.', 'fa-star');
     });
 
+    // Load published store content from the backend (products, banners,
+    // flash sale) so admin edits reach every visitor.
+    async function loadPublishedContent() {
+        if (!(window.DURO_BACKEND && window.DURO_BACKEND.enabled)) return;
+        try {
+            const content = await window.DURO_BACKEND.fetchStoreContent();
+            let changed = false;
+            if (Array.isArray(content.products) && content.products.length > 0) {
+                window.DURO_DATA.products = content.products;
+                window.DURO_DATA.categories.forEach(c => {
+                    c.count = content.products.filter(p => p.category === c.id).length;
+                });
+                changed = true;
+            }
+            if (Array.isArray(content.banners) && content.banners.length > 0) {
+                window.DURO_DATA.banners = content.banners;
+                changed = true;
+            }
+            if (content.flash_sale) {
+                const fs = content.flash_sale;
+                const promoHeadline = document.querySelector('#promo-section .promo-title');
+                if (promoHeadline && fs.title) promoHeadline.textContent = fs.title;
+                const promoSub = document.querySelector('#promo-section .promo-desc');
+                if (promoSub && fs.subtitle) promoSub.textContent = fs.subtitle;
+                const promoBadge = document.querySelector('#promo-section .section-subtitle');
+                if (promoBadge && fs.badge) promoBadge.textContent = fs.badge;
+                localStorage.setItem('duro_flash_sale_config', JSON.stringify(fs));
+            }
+            if (changed) {
+                initHeroSlider();
+                initCategories();
+                renderProducts();
+            }
+            // First admin visit with an empty store: publish the current
+            // catalog/banners so future edits have a backend home.
+            if (loggedAdminEmail && !content.products) {
+                await window.DURO_BACKEND.saveStoreContent('products', window.DURO_DATA.products);
+                await window.DURO_BACKEND.saveStoreContent('banners', window.DURO_DATA.banners);
+                showToast('Catalog published to backend. Admin edits now reach customers.', 'fa-cloud-arrow-up');
+            }
+        } catch (err) {
+            // Table not created yet or offline: built-in catalog still works.
+        }
+    }
+
     // Run Initializations
     initHeroSlider();
     initCategories();
@@ -2395,4 +2469,5 @@ document.addEventListener('DOMContentLoaded', () => {
     renderWishlist();
     initAuthSystem();
     initCountdown();
+    loadPublishedContent();
 });

@@ -115,6 +115,32 @@ drop policy if exists "orders_delete_admin" on public.orders;
 create policy "orders_delete_admin" on public.orders
     for delete using (public.is_admin());
 
+-- Published store content: products, banners, flash-sale config.
+-- Everyone can read; only admins can publish changes.
+create table if not exists public.store_content (
+    key text primary key,
+    data jsonb not null,
+    updated_at timestamptz not null default now()
+);
+grant select, insert, update, delete on public.store_content to anon, authenticated;
+alter table public.store_content enable row level security;
+
+drop policy if exists "store_content_select_all" on public.store_content;
+create policy "store_content_select_all" on public.store_content
+    for select using (true);
+
+drop policy if exists "store_content_insert_admin" on public.store_content;
+create policy "store_content_insert_admin" on public.store_content
+    for insert with check (public.is_admin());
+
+drop policy if exists "store_content_update_admin" on public.store_content;
+create policy "store_content_update_admin" on public.store_content
+    for update using (public.is_admin()) with check (public.is_admin());
+
+drop policy if exists "store_content_delete_admin" on public.store_content;
+create policy "store_content_delete_admin" on public.store_content
+    for delete using (public.is_admin());
+
 -- ============================================================
 -- MAKE YOURSELF ADMIN (do this AFTER signing up on the website
 -- with your own email): replace the email below and run only
